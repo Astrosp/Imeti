@@ -1,9 +1,3 @@
-"""
-Hash Generator — Generate cryptographic hashes for image files.
-Useful for forensic chain-of-custody and verifying image integrity.
-Supports SHA-256, SHA-1, and MD5 algorithms.
-"""
-
 import hashlib
 from dataclasses import dataclass
 from typing import Optional
@@ -11,7 +5,6 @@ from typing import Optional
 
 @dataclass
 class HashResult:
-    """Holds hash results for a file."""
     file_path: str
     sha256: str
     sha1: str
@@ -20,7 +13,6 @@ class HashResult:
 
 
 class HashGenerator:
-    """Generate cryptographic hashes for files."""
 
     ALGORITHMS = {
         'sha256': hashlib.sha256,
@@ -32,16 +24,6 @@ class HashGenerator:
 
     @staticmethod
     def compute(file_path: str, algorithm: str = 'sha256') -> str:
-        """
-        Compute a single hash of a file.
-
-        Args:
-            file_path: Path to the file.
-            algorithm: Hash algorithm ('sha256', 'sha1', 'md5').
-
-        Returns:
-            Hex digest string.
-        """
         if algorithm not in HashGenerator.ALGORITHMS:
             raise ValueError(
                 f"Unsupported algorithm: '{algorithm}'. "

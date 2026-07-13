@@ -1,8 +1,3 @@
-"""
-Export Dialog — Modal dialog for export settings.
-Allows user to configure output format, quality, and destination.
-"""
-
 import os
 import customtkinter as ctk
 from typing import Optional, Callable
@@ -13,10 +8,6 @@ from core.export import ExportEngine, EXPORT_FORMATS, FORMAT_EXTENSIONS
 
 
 class ExportDialog(ctk.CTkToplevel):
-    """
-    Modal export settings dialog.
-    Shows format selection, quality slider, output path, and file size estimate.
-    """
 
     def __init__(
         self,
@@ -53,8 +44,6 @@ class ExportDialog(ctk.CTkToplevel):
         self.geometry(f"+{x}+{y}")
 
     def _build_ui(self):
-        """Build the export dialog UI."""
-        # Header
         header = ctk.CTkFrame(self, fg_color=Colors.BG_CARD, corner_radius=0, height=56)
         header.pack(fill="x")
         header.pack_propagate(False)
@@ -66,11 +55,9 @@ class ExportDialog(ctk.CTkToplevel):
             text_color=Colors.TEXT_PRIMARY,
         ).pack(side="left", padx=Spacing.XL, pady=Spacing.MD)
 
-        # Content
         content = ctk.CTkFrame(self, fg_color="transparent")
         content.pack(fill="both", expand=True, padx=Spacing.XL, pady=Spacing.LG)
 
-        # Output Format
         ctk.CTkLabel(
             content,
             text="Output Format",
@@ -96,7 +83,6 @@ class ExportDialog(ctk.CTkToplevel):
         )
         self._format_menu.pack(anchor="w", pady=(0, Spacing.LG))
 
-        # Quality Slider
         ctk.CTkLabel(
             content,
             text="Quality",
@@ -130,7 +116,6 @@ class ExportDialog(ctk.CTkToplevel):
         )
         self._quality_label.pack(side="left", padx=Spacing.SM)
 
-        # Strip metadata toggle
         self.var_strip = ctk.BooleanVar(value=True)
         ctk.CTkSwitch(
             content,
@@ -144,7 +129,6 @@ class ExportDialog(ctk.CTkToplevel):
             button_hover_color=Colors.TEXT_PRIMARY,
         ).pack(anchor="w", pady=(0, Spacing.LG))
 
-        # File size estimate
         estimate_frame = ctk.CTkFrame(
             content,
             fg_color=Colors.BG_CARD,
@@ -167,7 +151,6 @@ class ExportDialog(ctk.CTkToplevel):
         )
         self._estimate_label.pack(anchor="w", padx=Spacing.MD, pady=(0, Spacing.SM))
 
-        # Image info
         info_text = (
             f"Original: {self._image.width}×{self._image.height} | "
             f"{self._image.mode}"
@@ -179,7 +162,6 @@ class ExportDialog(ctk.CTkToplevel):
             text_color=Colors.TEXT_MUTED,
         ).pack(anchor="w", pady=(0, Spacing.LG))
 
-        # Buttons
         btn_frame = ctk.CTkFrame(self, fg_color="transparent")
         btn_frame.pack(fill="x", padx=Spacing.XL, pady=(0, Spacing.LG))
 
@@ -210,22 +192,18 @@ class ExportDialog(ctk.CTkToplevel):
         ).pack(side="right")
 
     def _on_format_change(self, value):
-        """Update estimate when format changes."""
         self._update_estimate()
 
     def _on_quality_change(self, value):
-        """Update quality label and estimate."""
         self._quality_label.configure(text=f"{int(value)}%")
         self._update_estimate()
 
     def _update_estimate(self):
-        """Update the file size estimate."""
         try:
             fmt_display = self.var_format.get()
             fmt = EXPORT_FORMATS.get(fmt_display)
 
             if fmt is None:
-                # Same as original
                 ext = os.path.splitext(self._original_path)[1].lower()
                 from core.image_loader import SUPPORTED_FORMATS
                 fmt = SUPPORTED_FORMATS.get(ext, 'JPEG')
@@ -242,7 +220,6 @@ class ExportDialog(ctk.CTkToplevel):
             self._estimate_label.configure(text="Unable to estimate")
 
     def _do_export(self):
-        """Trigger the export callback."""
         fmt_display = self.var_format.get()
         fmt = EXPORT_FORMATS.get(fmt_display)
 
@@ -260,3 +237,4 @@ class ExportDialog(ctk.CTkToplevel):
                 return f"{size_bytes:.1f} {unit}"
             size_bytes /= 1024.0
         return f"{size_bytes:.1f} TB"
+

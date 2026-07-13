@@ -141,3 +141,4 @@ class Toolbar(ctk.CTkFrame):
             self._btn_process.configure(text="⏳ Processing...")
         else:
             self._btn_process.configure(text="⚡ Process")
+            

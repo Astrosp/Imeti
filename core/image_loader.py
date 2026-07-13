@@ -1,8 +1,3 @@
-"""
-Image Loader — Handles image loading, validation, and format detection.
-Supports JPEG, PNG, TIFF, WebP, BMP formats.
-"""
-
 import os
 from pathlib import Path
 from dataclasses import dataclass
@@ -10,7 +5,6 @@ from typing import Optional, List, Tuple
 from PIL import Image
 
 
-# Supported image formats with their extensions
 SUPPORTED_FORMATS = {
     '.jpg': 'JPEG',
     '.jpeg': 'JPEG',
@@ -23,7 +17,6 @@ SUPPORTED_FORMATS = {
 
 SUPPORTED_EXTENSIONS = set(SUPPORTED_FORMATS.keys())
 
-# File dialog filter string for tkinter
 FILE_DIALOG_TYPES = [
     ("All Supported Images", " ".join(f"*{ext}" for ext in SUPPORTED_EXTENSIONS)),
     ("JPEG Files", "*.jpg *.jpeg"),
@@ -37,7 +30,6 @@ FILE_DIALOG_TYPES = [
 
 @dataclass
 class ImageInfo:
-    """Holds information about a loaded image."""
     path: str
     filename: str
     format: str
@@ -50,11 +42,9 @@ class ImageInfo:
 
 
 class ImageLoader:
-    """Loads and validates images for processing."""
 
     @staticmethod
     def is_supported(file_path: str) -> bool:
-        """Check if a file has a supported image extension."""
         ext = Path(file_path).suffix.lower()
         return ext in SUPPORTED_EXTENSIONS
 
@@ -155,9 +145,9 @@ class ImageLoader:
 
     @staticmethod
     def _human_readable_size(size_bytes: int) -> str:
-        """Convert bytes to human-readable string."""
         for unit in ['B', 'KB', 'MB', 'GB']:
             if size_bytes < 1024.0:
                 return f"{size_bytes:.1f} {unit}"
             size_bytes /= 1024.0
         return f"{size_bytes:.1f} TB"
+

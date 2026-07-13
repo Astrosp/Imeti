@@ -1,4 +1,4 @@
-# 🛡️ Imate — Image Privacy Tool
+# Imate — Image Privacy Tool
 
 A powerful, **fully local** desktop application for image privacy protection. Remove metadata, anonymize faces, detect steganography, and more — all without sending your data to any cloud service.
 

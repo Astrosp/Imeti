@@ -1,9 +1,3 @@
-"""
-Sidebar — Left control panel with all processing options.
-Contains file selection, metadata removal toggles, face detection settings,
-text redaction toggle, and analysis tools (steganography, watermark, hash).
-"""
-
 import customtkinter as ctk
 from typing import Callable, Optional
 
@@ -12,17 +6,6 @@ from core.face_anonymizer import AnonymizeMethod
 
 
 class Sidebar(ctk.CTkFrame):
-    """
-    Left sidebar with all processing controls.
-    
-    Sections:
-    1. File Input — Open file / Open folder (batch)
-    2. Metadata Controls — Toggle switches for selective removal
-    3. Face Detection — Confidence slider, anonymization method
-    4. Text Redaction — Optional OCR-based text blur
-    5. Analysis Tools — Steganography, watermark, hash
-    6. Export — Process & save button
-    """
 
     def __init__(self, parent, callbacks: dict = None, **kwargs):
         super().__init__(
@@ -38,8 +21,6 @@ class Sidebar(ctk.CTkFrame):
         self._build_ui()
 
     def _build_ui(self):
-        """Build the complete sidebar UI."""
-        # Scrollable content
         self._scroll = ctk.CTkScrollableFrame(
             self,
             fg_color=Colors.BG_ELEVATED,
@@ -48,50 +29,39 @@ class Sidebar(ctk.CTkFrame):
         )
         self._scroll.pack(fill="both", expand=True)
 
-        # App Header
         self._add_app_header()
 
-        # Divider
         self._add_divider()
 
-        # File Input Section
         self._add_file_section()
         self._add_divider()
 
-        # Metadata Section
         self._add_metadata_section()
         self._add_divider()
 
-        # Face Detection Section
         self._add_face_section()
         self._add_divider()
 
-        # Text Redaction Section
         self._add_text_section()
         self._add_divider()
 
-        # Analysis Tools Section
         self._add_analysis_section()
         self._add_divider()
 
-        # Custom Metadata Injection
         self._add_injection_section()
         self._add_divider()
 
-        # Export Section (outside scrollable, pinned to bottom)
         self._add_export_section()
 
-    # ─── App Header ───────────────────────────────────────────────
 
     def _add_app_header(self):
-        """App logo and title."""
         header = ctk.CTkFrame(self._scroll, fg_color="transparent")
         header.pack(fill="x", padx=Spacing.LG, pady=(Spacing.LG, Spacing.SM))
 
         ctk.CTkLabel(
             header,
-            text="🛡️ IMATE",
-            font=("Segoe UI", 22, "bold"),
+            text="Imate",
+            font=("Segoe UI", 21, "bold"),
             text_color=Colors.ACCENT_PRIMARY,
         ).pack(anchor="w")
 
@@ -102,16 +72,13 @@ class Sidebar(ctk.CTkFrame):
             text_color=Colors.TEXT_MUTED,
         ).pack(anchor="w")
 
-    # ─── File Section ─────────────────────────────────────────────
 
     def _add_file_section(self):
-        """File input controls."""
         self._add_section_header("📂 FILE INPUT")
 
         frame = ctk.CTkFrame(self._scroll, fg_color="transparent")
         frame.pack(fill="x", padx=Spacing.LG, pady=Spacing.XS)
 
-        # Open Single File
         self._btn_open = ctk.CTkButton(
             frame,
             text="📄 Open Image",
@@ -125,7 +92,6 @@ class Sidebar(ctk.CTkFrame):
         )
         self._btn_open.pack(fill="x", pady=(0, Spacing.XS))
 
-        # Open Folder (Batch)
         self._btn_batch = ctk.CTkButton(
             frame,
             text="📁 Open Folder (Batch)",
@@ -139,7 +105,6 @@ class Sidebar(ctk.CTkFrame):
         )
         self._btn_batch.pack(fill="x")
 
-        # Current file label
         self._file_label = ctk.CTkLabel(
             self._scroll,
             text="No file loaded",
@@ -149,20 +114,16 @@ class Sidebar(ctk.CTkFrame):
         )
         self._file_label.pack(padx=Spacing.LG, pady=(Spacing.XS, 0), anchor="w")
 
-    # ─── Metadata Section ─────────────────────────────────────────
 
     def _add_metadata_section(self):
-        """Metadata removal toggles."""
         self._add_section_header("🗑️ METADATA REMOVAL")
 
-        # Master toggle
         self.var_strip_all = ctk.BooleanVar(value=True)
         self._switch_strip_all = self._add_toggle(
             "Remove ALL Metadata", self.var_strip_all,
             command=self._on_strip_all_toggle,
         )
 
-        # Selective toggles
         self.var_strip_gps = ctk.BooleanVar(value=True)
         self._switch_gps = self._add_toggle("Remove GPS / Location", self.var_strip_gps)
 
@@ -182,23 +143,18 @@ class Sidebar(ctk.CTkFrame):
         self._switch_software = self._add_toggle("Remove Software Info", self.var_strip_software)
 
     def _on_strip_all_toggle(self):
-        """When 'Remove ALL' is toggled, set all sub-toggles."""
         state = self.var_strip_all.get()
         for var in [self.var_strip_gps, self.var_strip_camera, self.var_strip_datetime,
                     self.var_strip_thumbnail, self.var_strip_icc, self.var_strip_software]:
             var.set(state)
 
-    # ─── Face Section ─────────────────────────────────────────────
 
     def _add_face_section(self):
-        """Face detection and anonymization controls."""
         self._add_section_header("👤 FACE ANONYMIZATION")
 
-        # Enable toggle
         self.var_face_enabled = ctk.BooleanVar(value=True)
         self._add_toggle("Enable Face Detection", self.var_face_enabled)
 
-        # Confidence threshold slider
         ctk.CTkLabel(
             self._scroll,
             text="Detection Confidence",
@@ -228,7 +184,6 @@ class Sidebar(ctk.CTkFrame):
         )
         self._conf_label.pack(padx=Spacing.LG, anchor="w")
 
-        # Anonymization method
         ctk.CTkLabel(
             self._scroll,
             text="Anonymization Method",
@@ -255,7 +210,6 @@ class Sidebar(ctk.CTkFrame):
         )
         self._method_menu.pack(padx=Spacing.LG, pady=Spacing.XS, anchor="w")
 
-        # Intensity slider
         ctk.CTkLabel(
             self._scroll,
             text="Effect Intensity",
@@ -276,7 +230,6 @@ class Sidebar(ctk.CTkFrame):
         )
         self._intensity_slider.pack(padx=Spacing.LG, pady=Spacing.XS, anchor="w")
 
-        # Detect Now button
         self._btn_detect = ctk.CTkButton(
             self._scroll,
             text="🔍 Detect Faces Now",
@@ -294,10 +247,8 @@ class Sidebar(ctk.CTkFrame):
         """Update confidence label."""
         self._conf_label.configure(text=f"{int(value * 100)}%")
 
-    # ─── Text Redaction Section ────────────────────────────────────
 
     def _add_text_section(self):
-        """Optional text redaction controls."""
         self._add_section_header("📝 TEXT REDACTION (Optional)")
 
         self.var_text_redact = ctk.BooleanVar(value=False)
@@ -324,10 +275,8 @@ class Sidebar(ctk.CTkFrame):
         )
         self._btn_detect_text.pack(padx=Spacing.LG, pady=Spacing.SM, anchor="w")
 
-    # ─── Analysis Section ──────────────────────────────────────────
 
     def _add_analysis_section(self):
-        """Steganography, watermark, and hash analysis tools."""
         self._add_section_header("🔬 ANALYSIS TOOLS")
 
         btn_frame = ctk.CTkFrame(self._scroll, fg_color="transparent")
@@ -347,7 +296,6 @@ class Sidebar(ctk.CTkFrame):
         )
         self._btn_stego.pack(fill="x", pady=(0, Spacing.XS))
 
-        # Watermark detect
         self._btn_watermark = ctk.CTkButton(
             btn_frame,
             text="💧 Watermark Check",
@@ -361,7 +309,6 @@ class Sidebar(ctk.CTkFrame):
         )
         self._btn_watermark.pack(fill="x", pady=(0, Spacing.XS))
 
-        # Hash generate
         self._btn_hash = ctk.CTkButton(
             btn_frame,
             text="#️⃣ Generate Hashes",
@@ -375,16 +322,13 @@ class Sidebar(ctk.CTkFrame):
         )
         self._btn_hash.pack(fill="x")
 
-    # ─── Custom Metadata Injection ─────────────────────────────────
 
     def _add_injection_section(self):
-        """Custom metadata injection controls."""
         self._add_section_header("✏️ INJECT CUSTOM METADATA")
 
         self.var_inject_enabled = ctk.BooleanVar(value=False)
         self._add_toggle("Enable Custom Metadata", self.var_inject_enabled)
 
-        # Input fields for common tags
         self._injection_fields = {}
         fields = [
             ("Make", "Camera Make"),
@@ -412,7 +356,6 @@ class Sidebar(ctk.CTkFrame):
             )
 
     def get_injection_data(self) -> dict:
-        """Get custom metadata injection values."""
         data = {}
         for key, entry in self._injection_fields.items():
             value = entry.get().strip()
@@ -420,14 +363,11 @@ class Sidebar(ctk.CTkFrame):
                 data[key] = value
         return data
 
-    # ─── Export Section ────────────────────────────────────────────
 
     def _add_export_section(self):
-        """Export / process button pinned to bottom."""
         export_frame = ctk.CTkFrame(self, fg_color=Colors.BG_ELEVATED, corner_radius=0)
         export_frame.pack(fill="x", side="bottom", padx=0, pady=0)
 
-        # Process button
         self._btn_process = ctk.CTkButton(
             export_frame,
             text="⚡ Process & Preview",
@@ -441,7 +381,6 @@ class Sidebar(ctk.CTkFrame):
         )
         self._btn_process.pack(fill="x", padx=Spacing.LG, pady=(Spacing.SM, Spacing.XS))
 
-        # Save button
         self._btn_save = ctk.CTkButton(
             export_frame,
             text="💾 Save Cleaned Image",
@@ -455,7 +394,6 @@ class Sidebar(ctk.CTkFrame):
         )
         self._btn_save.pack(fill="x", padx=Spacing.LG, pady=(0, Spacing.LG))
 
-    # ─── Helpers ──────────────────────────────────────────────────
 
     def _add_section_header(self, text: str):
         """Add a section header label."""
@@ -467,7 +405,6 @@ class Sidebar(ctk.CTkFrame):
         ).pack(padx=Spacing.LG, pady=(Spacing.MD, Spacing.XS), anchor="w")
 
     def _add_toggle(self, text: str, variable: ctk.BooleanVar, command=None) -> ctk.CTkSwitch:
-        """Add a toggle switch with label."""
         switch = ctk.CTkSwitch(
             self._scroll,
             text=text,
@@ -484,7 +421,6 @@ class Sidebar(ctk.CTkFrame):
         return switch
 
     def _add_divider(self):
-        """Add a horizontal divider."""
         ctk.CTkFrame(
             self._scroll,
             fg_color=Colors.BORDER_SUBTLE,
@@ -492,16 +428,13 @@ class Sidebar(ctk.CTkFrame):
         ).pack(fill="x", padx=Spacing.LG, pady=Spacing.SM)
 
     def _invoke(self, callback_name: str):
-        """Invoke a registered callback."""
         if callback_name in self._callbacks:
             self._callbacks[callback_name]()
 
     def set_file_label(self, text: str):
-        """Update the current file label."""
         self._file_label.configure(text=text, text_color=Colors.TEXT_PRIMARY)
 
     def set_processing_state(self, is_processing: bool):
-        """Toggle UI state during processing."""
         state = "disabled" if is_processing else "normal"
         self._btn_process.configure(state=state)
         self._btn_save.configure(state=state)

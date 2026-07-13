@@ -1,9 +1,3 @@
-"""
-Bottom Panel — Horizontal tabbed panel containing all settings, metadata,
-analysis tools, and custom metadata injection.
-Replaces the old vertical Sidebar and right-panel MetadataViewer.
-"""
-
 import customtkinter as ctk
 from typing import Callable, Optional
 
@@ -12,13 +6,6 @@ from core.face_anonymizer import AnonymizeMethod
 
 
 class BottomPanel(ctk.CTkFrame):
-    """
-    Bottom tabbed panel with four tabs:
-    - ⚙️ Settings: Metadata removal, face detection, text redaction
-    - 🔍 Metadata: Scrollable metadata inspector
-    - 🔬 Analysis: Stego, watermark, hash tools
-    - ✏️ Inject: Custom metadata injection
-    """
 
     def __init__(self, parent, callbacks: dict = None, height=None, **kwargs):
         super().__init__(
@@ -33,7 +20,6 @@ class BottomPanel(ctk.CTkFrame):
         self._build_ui()
 
     def _build_ui(self):
-        """Build the tabbed panel."""
         self._tabview = ctk.CTkTabview(
             self,
             fg_color=Colors.BG_CARD,
@@ -47,7 +33,6 @@ class BottomPanel(ctk.CTkFrame):
         )
         self._tabview.pack(fill="both", expand=True)
 
-        # Create tabs
         self._tabview.add("⚙️ Settings")
         self._tabview.add("🔍 Metadata")
         self._tabview.add("🔬 Analysis")
@@ -58,15 +43,10 @@ class BottomPanel(ctk.CTkFrame):
         self._build_analysis_tab()
         self._build_inject_tab()
 
-    # ─────────────────────────────────────────────────────────────
-    # ⚙️ SETTINGS TAB
-    # ─────────────────────────────────────────────────────────────
 
     def _build_settings_tab(self):
-        """Build the settings tab with horizontal card layout."""
         tab = self._tabview.tab("⚙️ Settings")
 
-        # Horizontal container for the 3 cards
         cards_frame = ctk.CTkScrollableFrame(tab, fg_color="transparent")
         cards_frame.pack(fill="both", expand=True, padx=Spacing.SM, pady=Spacing.SM)
         cards_frame.columnconfigure(0, weight=1)
@@ -74,7 +54,6 @@ class BottomPanel(ctk.CTkFrame):
         cards_frame.columnconfigure(2, weight=1)
         cards_frame.rowconfigure(0, weight=1)
 
-        # ── Card 1: Metadata Removal ──
         meta_card = self._make_card(cards_frame, "🗑️ Metadata Removal")
         meta_card.grid(row=0, column=0, sticky="nsew", padx=(0, Spacing.XS))
 
@@ -100,14 +79,12 @@ class BottomPanel(ctk.CTkFrame):
         self.var_strip_software = ctk.BooleanVar(value=True)
         self._switch_software = self._add_toggle(meta_card, "Software Info", self.var_strip_software)
 
-        # ── Card 2: Face Detection ──
         face_card = self._make_card(cards_frame, "👤 Face Anonymization")
         face_card.grid(row=0, column=1, sticky="nsew", padx=Spacing.XS)
 
         self.var_face_enabled = ctk.BooleanVar(value=True)
         self._add_toggle(face_card, "Enable Face Detection", self.var_face_enabled)
 
-        # Confidence slider
         conf_row = ctk.CTkFrame(face_card, fg_color="transparent")
         conf_row.pack(fill="x", padx=Spacing.SM, pady=(Spacing.XS, 0))
 
@@ -126,7 +103,6 @@ class BottomPanel(ctk.CTkFrame):
             command=self._on_confidence_change,
         ).pack(fill="x", padx=Spacing.SM, pady=(0, Spacing.XS))
 
-        # Anonymization method
         ctk.CTkLabel(face_card, text="Method", font=Fonts.TINY,
                      text_color=Colors.TEXT_SECONDARY).pack(padx=Spacing.SM, anchor="w")
 
@@ -141,7 +117,6 @@ class BottomPanel(ctk.CTkFrame):
             text_color=Colors.TEXT_PRIMARY, font=Fonts.SMALL,
         ).pack(fill="x", padx=Spacing.SM, pady=(0, Spacing.XS))
 
-        # Intensity slider
         int_row = ctk.CTkFrame(face_card, fg_color="transparent")
         int_row.pack(fill="x", padx=Spacing.SM, pady=(Spacing.XS, 0))
 
@@ -155,7 +130,6 @@ class BottomPanel(ctk.CTkFrame):
             button_color=Colors.TEXT_PRIMARY, button_hover_color=Colors.ACCENT_PURPLE,
         ).pack(fill="x", padx=Spacing.SM, pady=(0, Spacing.XS))
 
-        # Detect Faces button
         ctk.CTkButton(
             face_card, text="🔍 Detect Faces",
             font=Fonts.SMALL, fg_color=Colors.BG_HOVER, hover_color=Colors.BORDER,
@@ -164,7 +138,6 @@ class BottomPanel(ctk.CTkFrame):
             command=lambda: self._invoke('detect_faces'),
         ).pack(fill="x", padx=Spacing.SM, pady=Spacing.XS)
 
-        # ── Card 3: Text Redaction ──
         text_card = self._make_card(cards_frame, "📝 Text Redaction")
         text_card.grid(row=0, column=2, sticky="nsew", padx=(Spacing.XS, 0))
 
@@ -187,15 +160,11 @@ class BottomPanel(ctk.CTkFrame):
             command=lambda: self._invoke('detect_text'),
         ).pack(fill="x", padx=Spacing.SM, pady=Spacing.XS)
 
-    # ─────────────────────────────────────────────────────────────
-    # 🔍 METADATA TAB
-    # ─────────────────────────────────────────────────────────────
 
     def _build_metadata_tab(self):
         """Build the metadata inspector tab (embedded MetadataViewer)."""
         tab = self._tabview.tab("🔍 Metadata")
 
-        # Header row
         header = ctk.CTkFrame(tab, fg_color="transparent", height=28)
         header.pack(fill="x", padx=Spacing.SM)
         header.pack_propagate(False)
@@ -210,7 +179,6 @@ class BottomPanel(ctk.CTkFrame):
         )
         self._tag_count_label.pack(side="right")
 
-        # Scrollable content
         self._meta_scroll = ctk.CTkScrollableFrame(
             tab, fg_color=Colors.BG_CARD,
             scrollbar_button_color=Colors.SCROLLBAR_FG,
@@ -225,9 +193,6 @@ class BottomPanel(ctk.CTkFrame):
         )
         self._meta_empty_label.pack(expand=True, pady=Spacing.XL)
 
-    # ─────────────────────────────────────────────────────────────
-    # 🔬 ANALYSIS TAB
-    # ─────────────────────────────────────────────────────────────
 
     def _build_analysis_tab(self):
         """Build the analysis tools tab."""
@@ -240,7 +205,6 @@ class BottomPanel(ctk.CTkFrame):
         container.columnconfigure(2, weight=1)
         container.rowconfigure(0, weight=1)
 
-        # Stego card
         stego_card = self._make_card(container, "🕵️ Steganography Scanner")
         stego_card.grid(row=0, column=0, sticky="nsew", padx=(0, Spacing.XS))
 
@@ -257,7 +221,6 @@ class BottomPanel(ctk.CTkFrame):
             command=lambda: self._invoke('stego_scan'),
         ).pack(fill="x", padx=Spacing.SM, pady=Spacing.SM)
 
-        # Watermark card
         wm_card = self._make_card(container, "💧 Watermark Detector")
         wm_card.grid(row=0, column=1, sticky="nsew", padx=Spacing.XS)
 
@@ -274,7 +237,6 @@ class BottomPanel(ctk.CTkFrame):
             command=lambda: self._invoke('watermark_scan'),
         ).pack(fill="x", padx=Spacing.SM, pady=Spacing.SM)
 
-        # Hash card
         hash_card = self._make_card(container, "#️⃣ Hash Generator")
         hash_card.grid(row=0, column=2, sticky="nsew", padx=(Spacing.XS, 0))
 
@@ -291,18 +253,13 @@ class BottomPanel(ctk.CTkFrame):
             command=lambda: self._invoke('generate_hash'),
         ).pack(fill="x", padx=Spacing.SM, pady=Spacing.SM)
 
-    # ─────────────────────────────────────────────────────────────
-    # ✏️ INJECT TAB
-    # ─────────────────────────────────────────────────────────────
 
     def _build_inject_tab(self):
-        """Build the custom metadata injection tab."""
         tab = self._tabview.tab("✏️ Inject")
 
         self.var_inject_enabled = ctk.BooleanVar(value=False)
         self._add_toggle(tab, "Enable Custom Metadata Injection", self.var_inject_enabled)
 
-        # Horizontal fields grid
         fields_frame = ctk.CTkScrollableFrame(tab, fg_color="transparent")
         fields_frame.pack(fill="both", expand=True, padx=Spacing.SM, pady=Spacing.SM)
 
@@ -316,7 +273,6 @@ class BottomPanel(ctk.CTkFrame):
         ]
 
         self._injection_fields = {}
-        # 2 rows × 3 columns
         for i, (field_key, placeholder) in enumerate(fields):
             row = i // 3
             col = i % 3
@@ -340,15 +296,11 @@ class BottomPanel(ctk.CTkFrame):
             entry.pack(fill="x")
             self._injection_fields[field_key] = entry
 
-    # ─────────────────────────────────────────────────────────────
-    # METADATA DISPLAY (replaces MetadataViewer)
-    # ─────────────────────────────────────────────────────────────
 
     def display_metadata(self, metadata):
         """Display parsed metadata in the Metadata tab."""
         from core.metadata import SENSITIVE_TAGS
 
-        # Clear existing
         for widget in self._meta_scroll.winfo_children():
             widget.destroy()
 
@@ -366,8 +318,6 @@ class BottomPanel(ctk.CTkFrame):
             ).pack(expand=True, pady=Spacing.XL)
             return
 
-        # Use a horizontal flow: each category is a card
-        # But since metadata can be long, we use a vertical scrollable list
         for cat_name, category in metadata.categories.items():
             if not category.tags:
                 continue
@@ -375,7 +325,6 @@ class BottomPanel(ctk.CTkFrame):
             is_sensitive = category.is_sensitive
             header_color = Colors.ACCENT_RED if is_sensitive else Colors.ACCENT_PRIMARY
 
-            # Category header
             hdr = ctk.CTkFrame(self._meta_scroll, fg_color=Colors.BG_ELEVATED,
                                corner_radius=Sizing.CORNER_RADIUS)
             hdr.pack(fill="x", padx=Spacing.XS, pady=(Spacing.SM, Spacing.XS))
@@ -385,7 +334,6 @@ class BottomPanel(ctk.CTkFrame):
             ctk.CTkLabel(hdr, text=f"({len(category.tags)})", font=Fonts.TINY,
                          text_color=Colors.TEXT_MUTED).pack(side="right", padx=Spacing.MD)
 
-            # Tags in a compact row
             for tag_name, tag_value in category.tags.items():
                 is_sens = tag_name in SENSITIVE_TAGS
                 name_color = Colors.ACCENT_RED if is_sens else Colors.TEXT_SECONDARY
@@ -431,9 +379,6 @@ class BottomPanel(ctk.CTkFrame):
         except Exception:
             pass
 
-    # ─────────────────────────────────────────────────────────────
-    # HELPERS
-    # ─────────────────────────────────────────────────────────────
 
     def _make_card(self, parent, title: str) -> ctk.CTkFrame:
         """Create a styled card frame with a title."""
@@ -452,7 +397,6 @@ class BottomPanel(ctk.CTkFrame):
 
     def _add_toggle(self, parent, text: str, variable: ctk.BooleanVar,
                     command=None) -> ctk.CTkSwitch:
-        """Add a compact toggle switch."""
         switch = ctk.CTkSwitch(
             parent, text=text, variable=variable, font=Fonts.SMALL,
             text_color=Colors.TEXT_PRIMARY, fg_color=Colors.BG_DARK,
@@ -465,26 +409,23 @@ class BottomPanel(ctk.CTkFrame):
         return switch
 
     def _invoke(self, callback_name: str):
-        """Invoke a registered callback."""
         if callback_name in self._callbacks:
             self._callbacks[callback_name]()
 
     def _on_strip_all_toggle(self):
-        """When 'Remove ALL' is toggled, set all sub-toggles."""
         state = self.var_strip_all.get()
         for var in [self.var_strip_gps, self.var_strip_camera, self.var_strip_datetime,
                     self.var_strip_thumbnail, self.var_strip_icc, self.var_strip_software]:
             var.set(state)
 
     def _on_confidence_change(self, value):
-        """Update confidence label."""
         self._conf_label.configure(text=f"{int(value * 100)}%")
 
     def get_injection_data(self) -> dict:
-        """Get custom metadata injection values."""
         data = {}
         for key, entry in self._injection_fields.items():
             value = entry.get().strip()
             if value:
                 data[key] = value
         return data
+

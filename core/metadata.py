@@ -1,9 +1,3 @@
-"""
-Metadata Engine — Read, display, strip, and inject image metadata.
-Handles EXIF, IPTC, XMP, GPS, ICC color profiles, and thumbnails.
-All processing is done locally using Pillow and piexif.
-"""
-
 import os
 import json
 import struct
@@ -22,7 +16,6 @@ except ImportError:
     HAS_PIEXIF = False
 
 
-# ─── EXIF Tag Categories ─────────────────────────────────────────────
 
 CATEGORY_CAMERA = "📷 Camera Info"
 CATEGORY_GPS = "📍 GPS / Location"
@@ -31,7 +24,6 @@ CATEGORY_IMAGE = "🖼️ Image Properties"
 CATEGORY_SOFTWARE = "🔧 Software / Processing"
 CATEGORY_OTHER = "🏷️ Other Tags"
 
-# Sensitive tags that should be highlighted in the UI
 SENSITIVE_TAGS = {
     'GPSInfo', 'GPSLatitude', 'GPSLongitude', 'GPSAltitude',
     'GPSLatitudeRef', 'GPSLongitudeRef', 'GPSAltitudeRef',
@@ -41,7 +33,6 @@ SENSITIVE_TAGS = {
     'ImageUniqueID', 'MakerNote',
 }
 
-# Tags that identify the camera/device
 CAMERA_TAGS = {
     'Make', 'Model', 'LensMake', 'LensModel', 'LensSpecification',
     'BodySerialNumber', 'CameraSerialNumber', 'LensSerialNumber',
@@ -67,7 +58,6 @@ SOFTWARE_TAGS = {
 
 @dataclass
 class MetadataCategory:
-    """A categorized group of metadata tags."""
     name: str
     tags: Dict[str, Any] = field(default_factory=dict)
     is_sensitive: bool = False
@@ -75,7 +65,6 @@ class MetadataCategory:
 
 @dataclass
 class ImageMetadata:
-    """Complete parsed metadata for an image."""
     file_path: str
     categories: Dict[str, MetadataCategory] = field(default_factory=dict)
     has_gps: bool = False
@@ -99,7 +88,6 @@ class ImageMetadata:
 
 
 class MetadataReader:
-    """Read and parse all metadata from an image file."""
 
     @staticmethod
     def read_all(image_path: str) -> ImageMetadata:
@@ -115,7 +103,6 @@ class MetadataReader:
         img = Image.open(image_path)
         metadata = ImageMetadata(file_path=image_path)
 
-        # Initialize categories
         for cat_name in [CATEGORY_CAMERA, CATEGORY_GPS, CATEGORY_DATETIME,
                          CATEGORY_IMAGE, CATEGORY_SOFTWARE, CATEGORY_OTHER]:
             metadata.categories[cat_name] = MetadataCategory(
@@ -123,20 +110,16 @@ class MetadataReader:
                 is_sensitive=(cat_name == CATEGORY_GPS),
             )
 
-        # Read EXIF data using Pillow
         exif_data = img.getexif()
         if exif_data:
             MetadataReader._parse_exif(exif_data, metadata)
 
-        # Check for GPS data
         MetadataReader._parse_gps(img, metadata)
 
-        # Check for ICC color profile
         if 'icc_profile' in img.info:
             metadata.has_icc_profile = True
             metadata.categories[CATEGORY_OTHER].tags['ICC Profile'] = "Present (embedded color profile)"
 
-        # Check for embedded thumbnail
         if HAS_PIEXIF:
             try:
                 exif_dict = piexif.load(image_path)
@@ -158,7 +141,6 @@ class MetadataReader:
         img_cat.tags['Color Mode'] = img.mode
         img_cat.tags['File Size'] = MetadataReader._format_size(os.path.getsize(image_path))
 
-        # Remove empty categories
         metadata.categories = {
             k: v for k, v in metadata.categories.items()
             if v.tags
@@ -168,20 +150,16 @@ class MetadataReader:
 
     @staticmethod
     def _parse_exif(exif_data, metadata: ImageMetadata):
-        """Parse EXIF data and categorize tags."""
         for tag_id, value in exif_data.items():
             tag_name = TAGS.get(tag_id, f"Tag_{tag_id}")
 
-            # Skip IFD pointers and binary blobs
             if tag_name in ('MakerNote', 'PrintImageMatching'):
                 continue
             if isinstance(value, bytes) and len(value) > 200:
                 continue
 
-            # Format the value for display
             display_value = MetadataReader._format_value(tag_name, value)
 
-            # Categorize the tag
             if tag_name in CAMERA_TAGS:
                 metadata.categories[CATEGORY_CAMERA].tags[tag_name] = display_value
             elif tag_name in DATETIME_TAGS:
@@ -195,7 +173,6 @@ class MetadataReader:
 
     @staticmethod
     def _parse_gps(img: Image.Image, metadata: ImageMetadata):
-        """Extract GPS coordinates from image EXIF."""
         try:
             exif = img.getexif()
             # GPS info is in IFD 0x8825
@@ -229,7 +206,6 @@ class MetadataReader:
 
     @staticmethod
     def _gps_to_decimal(gps_coords, ref: str) -> Optional[float]:
-        """Convert GPS coordinates from DMS to decimal degrees."""
         try:
             if isinstance(gps_coords, tuple) and len(gps_coords) == 3:
                 d, m, s = gps_coords
@@ -251,7 +227,6 @@ class MetadataReader:
 
     @staticmethod
     def _format_value(tag_name: str, value) -> str:
-        """Format a metadata value for human-readable display."""
         if isinstance(value, bytes):
             try:
                 return value.decode('utf-8', errors='replace')
@@ -273,7 +248,6 @@ class MetadataReader:
 
     @staticmethod
     def _format_size(size_bytes: int) -> str:
-        """Convert bytes to human-readable string."""
         for unit in ['B', 'KB', 'MB', 'GB']:
             if size_bytes < 1024.0:
                 return f"{size_bytes:.1f} {unit}"
@@ -282,7 +256,6 @@ class MetadataReader:
 
     @staticmethod
     def get_thumbnail(image_path: str) -> Optional[Image.Image]:
-        """Extract the embedded EXIF thumbnail if present."""
         if not HAS_PIEXIF:
             return None
         try:
@@ -295,7 +268,6 @@ class MetadataReader:
 
 
 class MetadataStripper:
-    """Remove metadata from images."""
 
     @staticmethod
     def strip_all(image_path: str, output_path: str) -> str:
@@ -311,11 +283,9 @@ class MetadataStripper:
         """
         img = Image.open(image_path)
 
-        # Create a clean copy without any metadata
         clean = Image.new(img.mode, img.size)
         clean.putdata(list(img.getdata()))
 
-        # Determine format from output extension
         fmt = MetadataStripper._get_format(output_path, img.format)
         save_kwargs = MetadataStripper._get_save_kwargs(fmt)
 
@@ -334,8 +304,6 @@ class MetadataStripper:
         remove_software: bool = False,
     ) -> str:
         """
-        Selectively remove metadata categories.
-
         Args:
             image_path: Input image path.
             output_path: Output path.
@@ -350,13 +318,11 @@ class MetadataStripper:
             Path to the cleaned image.
         """
         if not HAS_PIEXIF:
-            # Fallback: strip everything if piexif isn't available
             return MetadataStripper.strip_all(image_path, output_path)
 
         img = Image.open(image_path)
         fmt = img.format
 
-        # Only JPEG/TIFF support EXIF via piexif
         if fmt not in ('JPEG', 'TIFF'):
             return MetadataStripper.strip_all(image_path, output_path)
 
@@ -365,11 +331,9 @@ class MetadataStripper:
         except Exception:
             return MetadataStripper.strip_all(image_path, output_path)
 
-        # Remove GPS
         if remove_gps:
             exif_dict['GPS'] = {}
 
-        # Remove camera info
         if remove_camera:
             camera_tags_piexif = [
                 piexif.ImageIFD.Make,
@@ -388,7 +352,6 @@ class MetadataStripper:
             for tag in exif_camera_tags:
                 exif_dict['Exif'].pop(tag, None)
 
-        # Remove datetime
         if remove_datetime:
             dt_tags_0th = [
                 piexif.ImageIFD.DateTime,
@@ -409,12 +372,10 @@ class MetadataStripper:
             for tag in dt_tags_exif:
                 exif_dict['Exif'].pop(tag, None)
 
-        # Remove thumbnail
         if remove_thumbnail:
             exif_dict['1st'] = {}
             exif_dict['thumbnail'] = None
 
-        # Remove software info
         if remove_software:
             exif_dict['0th'].pop(piexif.ImageIFD.Software, None)
             exif_dict['0th'].pop(piexif.ImageIFD.ProcessingSoftware, None)
@@ -423,11 +384,9 @@ class MetadataStripper:
             exif_dict['0th'].pop(piexif.ImageIFD.ImageDescription, None)
             exif_dict['Exif'].pop(piexif.ExifIFD.UserComment, None)
 
-        # Save with modified EXIF
         try:
             exif_bytes = piexif.dump(exif_dict)
         except Exception:
-            # If EXIF dump fails, strip everything
             return MetadataStripper.strip_all(image_path, output_path)
 
         out_fmt = MetadataStripper._get_format(output_path, fmt)
@@ -452,25 +411,6 @@ class MetadataStripper:
         output_path: str,
         custom_tags: Dict[str, str] = None,
     ) -> str:
-        """
-        Inject custom/fake metadata into an image.
-        Useful for privacy — replace real metadata with fake data.
-
-        Args:
-            image_path: Input image path.
-            output_path: Output path.
-            custom_tags: Dict of tag names to values. Supported keys:
-                - 'Make': Camera manufacturer
-                - 'Model': Camera model
-                - 'Software': Software used
-                - 'Artist': Photographer name
-                - 'Copyright': Copyright notice
-                - 'DateTime': Date/time string (YYYY:MM:DD HH:MM:SS)
-                - 'ImageDescription': Description
-
-        Returns:
-            Path to the modified image.
-        """
         if not HAS_PIEXIF:
             raise RuntimeError("piexif is required for metadata injection")
 
@@ -479,7 +419,6 @@ class MetadataStripper:
 
         img = Image.open(image_path)
 
-        # Build EXIF dict
         exif_dict = {
             '0th': {},
             'Exif': {},
@@ -521,14 +460,12 @@ class MetadataStripper:
 
     @staticmethod
     def _get_format(output_path: str, fallback: Optional[str] = None) -> str:
-        """Determine image format from file extension."""
         from core.image_loader import SUPPORTED_FORMATS
         ext = os.path.splitext(output_path)[1].lower()
         return SUPPORTED_FORMATS.get(ext, fallback or 'JPEG')
 
     @staticmethod
     def _get_save_kwargs(fmt: str) -> dict:
-        """Get format-specific save parameters."""
         kwargs = {}
         if fmt == 'JPEG':
             kwargs['quality'] = 95
@@ -538,3 +475,4 @@ class MetadataStripper:
         elif fmt == 'WebP':
             kwargs['quality'] = 90
         return kwargs
+

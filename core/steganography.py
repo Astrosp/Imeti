@@ -88,10 +88,6 @@ class SteganographyScanner:
     @staticmethod
     def _lsb_ratio_analysis(lsb_plane: np.ndarray) -> float:
         """
-        Analyze the ratio of 1s to 0s in the LSB plane.
-        Natural images tend to have ~50% ratio.
-        Steganographic content may shift this ratio.
-        
         Returns:
             Ratio of 1-bits (0.0 to 1.0). ~0.5 is normal.
         """
@@ -99,22 +95,10 @@ class SteganographyScanner:
 
     @staticmethod
     def _chi_square_test(pixels: np.ndarray) -> float:
-        """
-        Perform chi-square test on pixel value pairs.
-        
-        In natural images, pairs of values (2i, 2i+1) have unequal frequencies.
-        LSB embedding tends to equalize these pairs.
-        
-        Returns:
-            p-value (low = more likely stego, high = likely clean).
-        """
-        # Flatten all channels
         flat = pixels.flatten().astype(np.int32)
 
-        # Count occurrences of each value
         counts = np.bincount(flat, minlength=256)
 
-        # Compare pairs (0,1), (2,3), (4,5), etc.
         chi_square = 0.0
         pairs = 0
 
@@ -128,28 +112,15 @@ class SteganographyScanner:
         if pairs == 0:
             return 1.0
 
-        # Approximate p-value using chi-square distribution
-        # degrees of freedom = number of pairs
-        # For simplicity, use a normalized score
         normalized = chi_square / pairs
-        # Lower normalized score = more suspicious (pairs are equalized)
         p_value = min(1.0, normalized / 2.0)
 
         return float(p_value)
 
     @staticmethod
     def _entropy_analysis(lsb_plane: np.ndarray) -> float:
-        """
-        Calculate Shannon entropy of the LSB plane.
-        High entropy in LSB = possibly embedded data (encrypted/compressed data has high entropy).
-        
-        Returns:
-            Normalized entropy (0.0 to 1.0). Higher = more random.
-        """
         flat = lsb_plane.flatten()
 
-        # Calculate byte-level entropy by grouping 8 bits
-        # For simplicity, calculate bit-level entropy per channel
         total_bits = len(flat)
         ones = np.sum(flat)
         zeros = total_bits - ones
@@ -165,36 +136,23 @@ class SteganographyScanner:
 
     @staticmethod
     def _generate_lsb_visual(lsb_plane: np.ndarray) -> np.ndarray:
-        """
-        Generate a visual representation of the LSB plane.
-        Amplifies LSBs to full brightness for visibility.
-        
-        Returns:
-            numpy array (H, W, 3) with LSB visualization.
-        """
-        # Multiply LSBs by 255 so 0→black, 1→white
         visual = (lsb_plane * 255).astype(np.uint8)
         return visual
 
     @staticmethod
     def _calculate_confidence(lsb_ratio: float, chi_p_value: float, entropy: float) -> float:
         """
-        Calculate overall confidence that steganography is present.
-        
         Returns:
             Confidence score (0.0 to 1.0).
         """
         scores = []
 
-        # LSB ratio: deviation from 0.5
         ratio_deviation = abs(lsb_ratio - 0.5)
         if ratio_deviation < SteganographyScanner.LSB_RATIO_THRESHOLD:
-            # Very close to 0.5 could be stego (equalized) or natural
             scores.append(0.3)
         else:
             scores.append(0.1)
 
-        # Chi-square: low p-value = suspicious
         if chi_p_value < SteganographyScanner.CHI_SQUARE_THRESHOLD:
             scores.append(0.8)
         elif chi_p_value < 0.1:
@@ -220,7 +178,6 @@ class SteganographyScanner:
         confidence: float,
         is_suspicious: bool,
     ) -> str:
-        """Generate a human-readable analysis report."""
         status = "⚠️ SUSPICIOUS" if is_suspicious else "✅ LIKELY CLEAN"
 
         report = (
@@ -244,9 +201,6 @@ class SteganographyScanner:
     @staticmethod
     def get_lsb_image(image_path: str) -> Image.Image:
         """
-        Get a PIL Image showing the LSB plane visualization.
-        Useful for displaying in the GUI.
-        
         Args:
             image_path: Path to the image.
             

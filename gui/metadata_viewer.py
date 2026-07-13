@@ -1,9 +1,3 @@
-"""
-Metadata Viewer — Scrollable categorized metadata display panel.
-Shows EXIF, GPS, camera info, and other metadata in a collapsible tree view.
-Highlights sensitive data (GPS, serial numbers) with warning colors.
-"""
-
 import customtkinter as ctk
 from typing import Optional
 
@@ -12,10 +6,6 @@ from core.metadata import ImageMetadata, SENSITIVE_TAGS, CATEGORY_GPS
 
 
 class MetadataViewer(ctk.CTkFrame):
-    """
-    Right-panel metadata viewer with categorized, color-coded tag display.
-    Sensitive tags (GPS, serial numbers) are highlighted in red/yellow.
-    """
 
     def __init__(self, parent, **kwargs):
         super().__init__(
@@ -29,7 +19,6 @@ class MetadataViewer(ctk.CTkFrame):
         self._current_metadata: Optional[ImageMetadata] = None
 
     def _build_ui(self):
-        """Build the metadata viewer UI."""
         # Header
         header_frame = ctk.CTkFrame(self, fg_color=Colors.BG_ELEVATED, corner_radius=0, height=48)
         header_frame.pack(fill="x")
@@ -50,7 +39,6 @@ class MetadataViewer(ctk.CTkFrame):
         )
         self._tag_count_label.pack(side="right", padx=Spacing.LG)
 
-        # Scrollable content area
         self._scroll_frame = ctk.CTkScrollableFrame(
             self,
             fg_color=Colors.BG_CARD,
@@ -59,7 +47,6 @@ class MetadataViewer(ctk.CTkFrame):
         )
         self._scroll_frame.pack(fill="both", expand=True, padx=0, pady=0)
 
-        # Empty state
         self._empty_label = ctk.CTkLabel(
             self._scroll_frame,
             text="📂 Open an image to\nview its metadata",
@@ -70,12 +57,6 @@ class MetadataViewer(ctk.CTkFrame):
         self._empty_label.pack(expand=True, pady=80)
 
     def display_metadata(self, metadata: ImageMetadata):
-        """
-        Display parsed metadata in the viewer.
-
-        Args:
-            metadata: ImageMetadata object with categorized tags.
-        """
         self._current_metadata = metadata
 
         # Clear existing content
@@ -100,22 +81,18 @@ class MetadataViewer(ctk.CTkFrame):
             ).pack(expand=True, pady=80)
             return
 
-        # Display each category
         for cat_name, category in metadata.categories.items():
             if not category.tags:
                 continue
 
             self._add_category_section(cat_name, category)
 
-        # GPS coordinates link
         if metadata.has_gps and metadata.gps_coordinates:
             self._add_gps_section(metadata.gps_coordinates)
 
     def _add_category_section(self, cat_name: str, category):
-        """Add a category section with its tags."""
         is_sensitive = category.is_sensitive
 
-        # Category header
         header_color = Colors.ACCENT_RED if is_sensitive else Colors.ACCENT_PRIMARY
         header_frame = ctk.CTkFrame(
             self._scroll_frame,
@@ -138,12 +115,10 @@ class MetadataViewer(ctk.CTkFrame):
             text_color=Colors.TEXT_MUTED,
         ).pack(side="right", padx=Spacing.MD)
 
-        # Tags
         for tag_name, tag_value in category.tags.items():
             self._add_tag_row(tag_name, str(tag_value), tag_name in SENSITIVE_TAGS)
 
     def _add_tag_row(self, name: str, value: str, is_sensitive: bool = False):
-        """Add a single tag name-value row."""
         row_frame = ctk.CTkFrame(
             self._scroll_frame,
             fg_color="transparent",
@@ -152,11 +127,9 @@ class MetadataViewer(ctk.CTkFrame):
         row_frame.pack(fill="x", padx=Spacing.LG)
         row_frame.pack_propagate(False)
 
-        # Sensitive indicator
         name_color = Colors.ACCENT_RED if is_sensitive else Colors.TEXT_SECONDARY
         value_color = Colors.ACCENT_YELLOW if is_sensitive else Colors.TEXT_PRIMARY
 
-        # Tag name
         ctk.CTkLabel(
             row_frame,
             text=f"{'⚠️ ' if is_sensitive else ''}{name}:",
@@ -166,7 +139,6 @@ class MetadataViewer(ctk.CTkFrame):
             width=140,
         ).pack(side="left")
 
-        # Tag value (truncated if too long)
         display_value = value if len(value) <= 60 else value[:57] + "..."
         ctk.CTkLabel(
             row_frame,
@@ -177,7 +149,6 @@ class MetadataViewer(ctk.CTkFrame):
         ).pack(side="left", fill="x", expand=True)
 
     def _add_gps_section(self, coordinates):
-        """Add GPS coordinates section with map link."""
         lat, lon = coordinates
 
         gps_frame = ctk.CTkFrame(
@@ -212,7 +183,6 @@ class MetadataViewer(ctk.CTkFrame):
         ).pack(padx=Spacing.MD, pady=(0, Spacing.SM))
 
     def clear(self):
-        """Clear the metadata display."""
         self._current_metadata = None
         self._tag_count_label.configure(text="")
 
