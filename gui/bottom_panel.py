@@ -38,11 +38,11 @@ class BottomPanel(ctk.CTkFrame):
             self,
             fg_color=Colors.BG_CARD,
             segmented_button_fg_color=Colors.BG_ELEVATED,
-            segmented_button_selected_color=Colors.ACCENT_PRIMARY,
-            segmented_button_selected_hover_color="#4090e0",
+            segmented_button_selected_color=Colors.BG_SELECTED,
+            segmented_button_selected_hover_color=Colors.BG_HOVER,
             segmented_button_unselected_color=Colors.BG_ELEVATED,
             segmented_button_unselected_hover_color=Colors.BG_HOVER,
-            text_color=Colors.TEXT_ON_ACCENT,
+            text_color=Colors.TEXT_PRIMARY,
             corner_radius=0,
         )
         self._tabview.pack(fill="both", expand=True)
