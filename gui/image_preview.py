@@ -148,15 +148,27 @@ class ImagePreview(ctk.CTkFrame):
             # Confidence label
             label = f"{face.confidence:.0%}"
             label_size = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1)[0]
+            
+            # Default: above the bounding box
+            label_bg_y1 = face.y - label_size[1] - 8
+            label_bg_y2 = face.y
+            text_y = face.y - 4
+            
+            # If it goes off the top edge, move it inside the bounding box
+            if label_bg_y1 < 0:
+                label_bg_y1 = face.y
+                label_bg_y2 = face.y + label_size[1] + 8
+                text_y = face.y + label_size[1] + 4
+
             cv2.rectangle(
                 cv_img,
-                (face.x, face.y - label_size[1] - 8),
-                (face.x + label_size[0] + 6, face.y),
+                (face.x, label_bg_y1),
+                (face.x + label_size[0] + 6, label_bg_y2),
                 (0, 255, 100), -1,
             )
             cv2.putText(
                 cv_img, label,
-                (face.x + 3, face.y - 4),
+                (face.x + 3, text_y),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1,
             )
 

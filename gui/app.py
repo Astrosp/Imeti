@@ -1,8 +1,3 @@
-"""
-Main Application — ImateApp window with modern horizontal layout.
-Top toolbar, full-width image preview, bottom tabbed panel.
-"""
-
 import os
 import threading
 import cv2
@@ -35,13 +30,12 @@ class ImateApp(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        # Window config
+    
         self.title("Imate — Image Privacy Tool")
         self.geometry(f"{Sizing.WINDOW_WIDTH}x{Sizing.WINDOW_HEIGHT}")
         self.minsize(Sizing.MIN_WIDTH, Sizing.MIN_HEIGHT)
         self.configure(fg_color=Colors.BG_DARK)
 
-        # Set App Icon
         try:
             from PIL import ImageTk
             icon_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "assets", "icon.png")
@@ -51,11 +45,9 @@ class ImateApp(ctk.CTk):
         except Exception:
             pass
 
-        # Set dark mode
         ctk.set_appearance_mode("dark")
         ctk.set_default_color_theme("blue")
 
-        # State
         self._current_path: Optional[str] = None
         self._current_image: Optional[Image.Image] = None
         self._processed_image: Optional[Image.Image] = None
@@ -64,13 +56,10 @@ class ImateApp(ctk.CTk):
         self._batch_paths: List[str] = []
         self._is_batch_mode: bool = False
 
-        # Build layout
         self._build_layout()
 
     def _build_layout(self):
-        """Build the modern horizontal layout with a master scrollbar."""
 
-        # ── Shared callbacks ──
         toolbar_callbacks = {
             'open_file': self._open_file,
             'open_folder': self._open_folder,
@@ -85,11 +74,9 @@ class ImateApp(ctk.CTk):
             'generate_hash': self._generate_hash,
         }
 
-        # ── 1. Top Toolbar (fixed) ──
         self.toolbar = Toolbar(self, callbacks=toolbar_callbacks)
         self.toolbar.pack(fill="x", side="top")
 
-        # ── 2. Bottom Status Bar (fixed) ──
         self._status_frame = ctk.CTkFrame(
             self, fg_color=Colors.BG_ELEVATED, corner_radius=0,
             height=Sizing.STATUS_BAR_HEIGHT,
@@ -109,7 +96,6 @@ class ImateApp(ctk.CTk):
         )
         self._hash_label.pack(side="right", padx=Spacing.LG)
 
-        # ── 3. Master Scrollable Area ──
         self.main_scroll = ctk.CTkScrollableFrame(
             self, fg_color=Colors.BG_DARK,
             scrollbar_button_color=Colors.SCROLLBAR_FG,
@@ -117,36 +103,29 @@ class ImateApp(ctk.CTk):
         )
         self.main_scroll.pack(fill="both", expand=True)
 
-        # ── 4. Center Image Preview (Fixed smaller height so it's scannable) ──
         self.preview = ImagePreview(self.main_scroll, height=450)
         self.preview.pack(fill="x", padx=Spacing.LG, pady=Spacing.LG)
         self.preview.pack_propagate(False)
 
-        # ── 5. Bottom Panel (tabs, given more height so contents fit) ──
         self.panel = BottomPanel(self.main_scroll, callbacks=panel_callbacks, height=500)
         self.panel.pack(fill="x", padx=Spacing.LG, pady=(0, Spacing.LG))
         self.panel.pack_propagate(False)
 
-    # ─── Status Bar Helpers ───────────────────────────────────────
 
     def _set_status(self, text: str, color: str = None):
-        """Update the bottom status bar."""
         self._status_label.configure(
             text=text, text_color=color or Colors.TEXT_PRIMARY,
         )
 
     def _set_hash(self, hash_text: str):
-        """Display a hash in the status bar."""
         if hash_text:
             short = hash_text[:16] + "..."
             self._hash_label.configure(text=f"SHA-256: {short}")
         else:
             self._hash_label.configure(text="")
 
-    # ─── File Operations ──────────────────────────────────────────
 
     def _open_file(self):
-        """Open a single image file."""
         path = filedialog.askopenfilename(
             title="Select Image",
             filetypes=FILE_DIALOG_TYPES,
@@ -155,7 +134,6 @@ class ImateApp(ctk.CTk):
             self._load_image(path)
 
     def _open_folder(self):
-        """Open a folder for batch processing."""
         folder = filedialog.askdirectory(title="Select Folder for Batch Processing")
         if not folder:
             return
@@ -169,7 +147,6 @@ class ImateApp(ctk.CTk):
         self._is_batch_mode = True
         self.toolbar.set_file_label(f"📁 Batch: {len(images)} images in {os.path.basename(folder)}")
 
-        # Load first image for preview
         self._load_image(images[0])
         self._set_status(
             f"Batch mode: {len(images)} images loaded — press Process to apply to all",
@@ -177,50 +154,41 @@ class ImateApp(ctk.CTk):
         )
 
     def _load_image(self, path: str):
-        """Load an image and update all panels."""
         try:
             self._current_path = path
             self._current_image = ImageLoader.load(path)
             self._processed_image = None
             self._detected_faces = []
 
-            # Get image info
             info = ImageLoader.get_info(path)
             self.toolbar.set_file_label(
                 f"📄 {info.filename}  •  {info.width}×{info.height}  •  {info.file_size_human}  •  {info.format}"
             )
 
-            # Update preview
             self.preview.set_original(self._current_image)
 
-            # Read and display metadata in bottom panel
             self._metadata = MetadataReader.read_all(path)
             self.panel.display_metadata(self._metadata)
 
-            # Update status
             self._set_status(
                 f"📄 {info.filename} | {info.width}×{info.height} | {info.format} | {info.file_size_human}",
                 Colors.TEXT_PRIMARY,
             )
 
-            # Compute hash in background
             self._run_in_thread(self._compute_hash_bg, path)
 
         except Exception as e:
             messagebox.showerror("Error", f"Failed to load image:\n{e}")
 
     def _compute_hash_bg(self, path: str):
-        """Compute image hash in background thread."""
         try:
             result = HashGenerator.compute(path, 'sha256')
             self.after(0, lambda: self._set_hash(result))
         except Exception:
             pass
 
-    # ─── Processing ───────────────────────────────────────────────
 
     def _process_image(self):
-        """Process the current image with all enabled settings."""
         if self._current_image is None:
             messagebox.showwarning("No Image", "Please open an image first.")
             return
@@ -235,11 +203,9 @@ class ImateApp(ctk.CTk):
         self._run_in_thread(self._process_single)
 
     def _process_single(self):
-        """Process a single image (runs in background thread)."""
         try:
             processed = self._current_image.copy()
 
-            # 1. Face detection and anonymization
             if self.panel.var_face_enabled.get():
                 detector = get_face_detector()
                 detector.ensure_model(
@@ -262,7 +228,6 @@ class ImateApp(ctk.CTk):
                         processed, self._detected_faces, method, intensity
                     )
 
-            # 2. Text redaction (optional)
             if self.panel.var_text_redact.get():
                 redactor = get_text_redactor()
                 if redactor.ensure_model():
@@ -282,7 +247,6 @@ class ImateApp(ctk.CTk):
             self.after(0, lambda msg=err_msg: self._on_processing_error(msg))
 
     def _on_processing_complete(self, face_count: int):
-        """Called on main thread when processing is done."""
         self.toolbar.set_processing_state(False)
 
         if self._processed_image:
@@ -300,15 +264,12 @@ class ImateApp(ctk.CTk):
         self._set_status(status, Colors.ACCENT_GREEN)
 
     def _on_processing_error(self, error: str):
-        """Called on main thread when processing fails."""
         self.toolbar.set_processing_state(False)
         self._set_status(f"❌ Error: {error}", Colors.ACCENT_RED)
         messagebox.showerror("Processing Error", f"An error occurred:\n{error}")
 
-    # ─── Batch Processing ─────────────────────────────────────────
 
     def _process_batch(self):
-        """Process all images in batch mode."""
         output_dir = filedialog.askdirectory(title="Select Output Folder for Batch Results")
         if not output_dir:
             return
@@ -319,7 +280,6 @@ class ImateApp(ctk.CTk):
         self._run_in_thread(self._batch_worker, output_dir)
 
     def _batch_worker(self, output_dir: str):
-        """Background worker for batch processing."""
         total = len(self._batch_paths)
         results = {'success': 0, 'errors': 0}
 
@@ -349,7 +309,6 @@ class ImateApp(ctk.CTk):
                             intensity += 1
                         img = FaceAnonymizer.anonymize_pil(img, faces, method, intensity)
 
-                # Determine output path
                 filename = os.path.basename(path)
                 base, ext = os.path.splitext(filename)
                 output_path = os.path.join(output_dir, f"{base}_cleaned{ext}")
@@ -381,7 +340,6 @@ class ImateApp(ctk.CTk):
         self.after(0, lambda: self._on_batch_complete(results, total, output_dir))
 
     def _on_batch_complete(self, results: dict, total: int, output_dir: str):
-        """Called when batch processing is complete."""
         self.toolbar.set_processing_state(False)
 
         msg = f"✅ Batch complete: {results['success']}/{total} processed"
@@ -390,16 +348,13 @@ class ImateApp(ctk.CTk):
 
         self._set_status(msg, Colors.ACCENT_GREEN)
         messagebox.showinfo(
-            "Batch Complete",
             f"Processed {results['success']}/{total} images.\n"
             f"Errors: {results['errors']}\n"
             f"Output: {output_dir}",
         )
 
-    # ─── Face Detection ───────────────────────────────────────────
 
     def _detect_faces(self):
-        """Run face detection on the current image."""
         if self._current_image is None:
             messagebox.showwarning("No Image", "Please open an image first.")
             return
@@ -427,7 +382,6 @@ class ImateApp(ctk.CTk):
         self._run_in_thread(detect)
 
     def _on_faces_detected(self, faces: List[FaceRegion]):
-        """Update UI after face detection."""
         self.preview.set_faces(faces)
         count = len(faces)
         if count > 0:
@@ -439,10 +393,8 @@ class ImateApp(ctk.CTk):
         else:
             self._set_status("No faces detected", Colors.TEXT_MUTED)
 
-    # ─── Text Detection ───────────────────────────────────────────
 
     def _detect_text(self):
-        """Run text detection on the current image."""
         if self._current_image is None:
             messagebox.showwarning("No Image", "Please open an image first.")
             return
@@ -479,10 +431,8 @@ class ImateApp(ctk.CTk):
 
         self._run_in_thread(detect)
 
-    # ─── Analysis Tools ───────────────────────────────────────────
 
     def _run_stego_scan(self):
-        """Run steganography analysis."""
         if self._current_path is None:
             messagebox.showwarning("No Image", "Please open an image first.")
             return
@@ -512,7 +462,6 @@ class ImateApp(ctk.CTk):
         self._run_in_thread(scan)
 
     def _run_watermark_scan(self):
-        """Run watermark detection."""
         if self._current_path is None:
             messagebox.showwarning("No Image", "Please open an image first.")
             return
@@ -542,7 +491,6 @@ class ImateApp(ctk.CTk):
         self._run_in_thread(scan)
 
     def _generate_hash(self):
-        """Generate and display file hashes."""
         if self._current_path is None:
             messagebox.showwarning("No Image", "Please open an image first.")
             return
@@ -570,7 +518,6 @@ class ImateApp(ctk.CTk):
         self._run_in_thread(compute)
 
     def _show_analysis_result(self, title: str, report: str):
-        """Show analysis results in a popup window."""
         dialog = ctk.CTkToplevel(self)
         dialog.title(title)
         dialog.geometry("520x400")
@@ -578,19 +525,16 @@ class ImateApp(ctk.CTk):
         dialog.transient(self)
         dialog.grab_set()
 
-        # Center on parent
         dialog.update_idletasks()
         x = self.winfo_x() + (self.winfo_width() - 520) // 2
         y = self.winfo_y() + (self.winfo_height() - 400) // 2
         dialog.geometry(f"+{x}+{y}")
 
-        # Header
         ctk.CTkLabel(
             dialog, text=f"📊 {title}",
             font=Fonts.HEADER, text_color=Colors.TEXT_PRIMARY,
         ).pack(padx=Spacing.XL, pady=Spacing.LG, anchor="w")
 
-        # Report content
         text_box = ctk.CTkTextbox(
             dialog, font=Fonts.MONO, fg_color=Colors.BG_CARD,
             text_color=Colors.TEXT_PRIMARY,
@@ -600,7 +544,6 @@ class ImateApp(ctk.CTk):
         text_box.insert("1.0", report)
         text_box.configure(state="disabled")
 
-        # Copy button
         def copy_report():
             self.clipboard_clear()
             self.clipboard_append(report)
@@ -616,7 +559,6 @@ class ImateApp(ctk.CTk):
         )
         copy_btn.pack(padx=Spacing.XL, pady=(0, Spacing.LG))
 
-    # ─── Save / Export ────────────────────────────────────────────
 
     def _save_image(self):
         """Open export dialog and save the processed image."""
@@ -638,7 +580,6 @@ class ImateApp(ctk.CTk):
         if image_to_save is None:
             return
 
-        # Determine default filename
         if self._current_path:
             base_dir = os.path.dirname(self._current_path)
             base_name = os.path.splitext(os.path.basename(self._current_path))[0]
@@ -653,7 +594,6 @@ class ImateApp(ctk.CTk):
 
         default_name = f"{base_name}_cleaned{ext}"
 
-        # Ask for save location
         save_path = filedialog.asksaveasfilename(
             title="Save Cleaned Image",
             initialdir=base_dir,
@@ -711,20 +651,17 @@ class ImateApp(ctk.CTk):
         self._run_in_thread(save)
 
     def _on_save_complete(self, result: dict):
-        """Called when save is complete."""
         self._set_status(
             f"💾 Saved: {os.path.basename(result['path'])} ({result['file_size_human']})",
             Colors.ACCENT_GREEN,
         )
         messagebox.showinfo(
-            "Saved Successfully",
             f"Image saved to:\n{result['path']}\n\n"
             f"Format: {result['format']}\n"
             f"Size: {result['file_size_human']}\n"
             f"Dimensions: {result['dimensions'][0]}×{result['dimensions'][1]}",
         )
 
-    # ─── Threading Helper ─────────────────────────────────────────
 
     def _run_in_thread(self, func, *args):
         """Run a function in a background thread."""

@@ -1,12 +1,3 @@
-"""
-Text Redactor — Detect and redact text in images.
-Uses OpenCV's EAST text detector for text region detection,
-then applies blur/fill to obscure detected text.
-
-This is an OPTIONAL feature — if the EAST model is not available,
-the feature is gracefully disabled.
-"""
-
 import os
 import urllib.request
 from dataclasses import dataclass
@@ -17,13 +8,12 @@ import numpy as np
 
 # EAST text detection model
 MODEL_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'models')
-EAST_MODEL_URL = "https://github.com/oyyd/frozen_east_text_detection/raw/master/frozen_east_text_detection.pb"
+EAST_MODEL_URL = "https://huggingface.co/HHousen/lecture2notes/resolve/main/frozen_east_text_detection.pb"
 EAST_MODEL_PATH = os.path.join(MODEL_DIR, 'frozen_east_text_detection.pb')
 
 
 @dataclass
 class TextRegion:
-    """A detected text region."""
     x: int
     y: int
     w: int
@@ -33,25 +23,13 @@ class TextRegion:
 
 
 class TextRedactor:
-    """
-    Detect and redact text regions in images.
-    Uses OpenCV's EAST (Efficient and Accurate Scene Text) detector.
-    """
 
     def __init__(self):
         self._net = None
         self._available = False
 
     def ensure_model(self, progress_callback=None) -> bool:
-        """
-        Ensure the EAST text detection model is downloaded.
 
-        Args:
-            progress_callback: Optional callable(message: str) for status updates.
-
-        Returns:
-            True if model is ready.
-        """
         if self._available and self._net is not None:
             return True
 
@@ -61,7 +39,15 @@ class TextRedactor:
             if progress_callback:
                 progress_callback("Downloading EAST text detection model (~100MB)...")
             try:
-                urllib.request.urlretrieve(EAST_MODEL_URL, EAST_MODEL_PATH)
+                import ssl
+                import shutil
+                import urllib.request
+                ctx = ssl.create_default_context()
+                ctx.check_hostname = False
+                ctx.verify_mode = ssl.CERT_NONE
+                req = urllib.request.Request(EAST_MODEL_URL, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
+                with urllib.request.urlopen(req, context=ctx) as response, open(EAST_MODEL_PATH, 'wb') as out_file:
+                    shutil.copyfileobj(response, out_file)
             except Exception as e:
                 if progress_callback:
                     progress_callback(f"Text detection model download failed: {e}")
@@ -80,7 +66,6 @@ class TextRedactor:
 
     @property
     def is_available(self) -> bool:
-        """Check if text detection is available."""
         return self._available
 
     def detect_text(
@@ -89,27 +74,16 @@ class TextRedactor:
         confidence_threshold: float = 0.5,
         nms_threshold: float = 0.4,
     ) -> List[TextRegion]:
-        """
-        Detect text regions in an image.
-
-        Args:
-            image: OpenCV image (BGR).
-            confidence_threshold: Minimum confidence for detection.
-            nms_threshold: Non-maximum suppression threshold.
-
-        Returns:
-            List of TextRegion objects.
-        """
+       
         if not self._available:
             return []
 
         orig_h, orig_w = image.shape[:2]
 
-        # EAST requires dimensions to be multiples of 32
         new_w = (orig_w // 32) * 32
         new_h = (orig_h // 32) * 32
 
-        # Ensure minimum size
+    
         new_w = max(32, min(new_w, 1280))
         new_h = max(32, min(new_h, 1280))
 
@@ -118,7 +92,7 @@ class TextRedactor:
 
         resized = cv2.resize(image, (new_w, new_h))
 
-        # EAST model output layers
+
         layer_names = [
             "feature_fusion/Conv_7/Sigmoid",
             "feature_fusion/concat_3",
@@ -175,7 +149,7 @@ class TextRedactor:
         scores: np.ndarray,
         geometry: np.ndarray,
     ) -> Tuple[list, list]:
-        """Decode EAST model output into bounding boxes."""
+    
         num_rows, num_cols = scores.shape[2:4]
         rects = []
         confidences = []
@@ -225,19 +199,7 @@ class TextRedactor:
         intensity: int = 51,
         fill_color: Tuple[int, int, int] = (0, 0, 0),
     ) -> np.ndarray:
-        """
-        Redact detected text regions.
-
-        Args:
-            image: OpenCV image (BGR).
-            regions: Pre-detected text regions, or None to detect automatically.
-            method: 'blur' or 'fill'.
-            intensity: Blur kernel size.
-            fill_color: Color for fill method (BGR).
-
-        Returns:
-            Image with redacted text.
-        """
+       
         if regions is None:
             regions = self.detect_text(image)
 
@@ -270,7 +232,7 @@ class TextRedactor:
         color: Tuple[int, int, int] = (0, 165, 255),
         thickness: int = 2,
     ) -> np.ndarray:
-        """Draw text detection boxes on image for preview."""
+    
         result = image.copy()
 
         for region in regions:
@@ -296,7 +258,7 @@ _redactor_instance = None
 
 
 def get_text_redactor() -> TextRedactor:
-    """Get the singleton TextRedactor instance."""
+
     global _redactor_instance
     if _redactor_instance is None:
         _redactor_instance = TextRedactor()

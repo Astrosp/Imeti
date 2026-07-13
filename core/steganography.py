@@ -1,9 +1,3 @@
-"""
-Steganography Scanner — Detect hidden data embedded in images.
-Implements LSB (Least Significant Bit) analysis and chi-square
-statistical tests to identify potential steganographic content.
-"""
-
 import numpy as np
 from PIL import Image
 from dataclasses import dataclass, field

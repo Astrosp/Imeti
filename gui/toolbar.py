@@ -1,8 +1,3 @@
-"""
-Toolbar — Top horizontal action bar with app branding and primary actions.
-Replaces the file input and export sections from the old Sidebar.
-"""
-
 import customtkinter as ctk
 from typing import Callable, Optional
 
@@ -24,8 +19,6 @@ class Toolbar(ctk.CTkFrame):
         self._build_ui()
 
     def _build_ui(self):
-        """Build the toolbar layout."""
-        # ── Left: App Branding ──
         brand = ctk.CTkFrame(self, fg_color="transparent")
         brand.pack(side="left", padx=(Spacing.LG, Spacing.XL))
 
@@ -53,10 +46,8 @@ class Toolbar(ctk.CTkFrame):
             text_color=Colors.TEXT_MUTED,
         ).pack(side="left")
 
-        # ── Separator ──
         self._add_separator()
 
-        # ── File Actions ──
         file_frame = ctk.CTkFrame(self, fg_color="transparent")
         file_frame.pack(side="left", padx=Spacing.SM)
 
@@ -88,7 +79,6 @@ class Toolbar(ctk.CTkFrame):
         )
         self._btn_batch.pack(side="left")
 
-        # ── File Info Label ──
         self._file_label = ctk.CTkLabel(
             self,
             text="No file loaded",
@@ -98,7 +88,6 @@ class Toolbar(ctk.CTkFrame):
         )
         self._file_label.pack(side="left", padx=Spacing.LG, fill="x", expand=True)
 
-        # ── Right: Process & Save ──
         action_frame = ctk.CTkFrame(self, fg_color="transparent")
         action_frame.pack(side="right", padx=Spacing.LG)
 
@@ -131,22 +120,18 @@ class Toolbar(ctk.CTkFrame):
         self._btn_process.pack(side="right")
 
     def _add_separator(self):
-        """Add a vertical separator line."""
         sep = ctk.CTkFrame(self, fg_color=Colors.BORDER, width=1, height=28)
         sep.pack(side="left", padx=Spacing.SM)
         sep.pack_propagate(False)
 
     def _invoke(self, callback_name: str):
-        """Invoke a registered callback."""
         if callback_name in self._callbacks:
             self._callbacks[callback_name]()
 
     def set_file_label(self, text: str):
-        """Update the current file label."""
         self._file_label.configure(text=text, text_color=Colors.TEXT_PRIMARY)
 
     def set_processing_state(self, is_processing: bool):
-        """Toggle UI state during processing."""
         state = "disabled" if is_processing else "normal"
         self._btn_process.configure(state=state)
         self._btn_save.configure(state=state)

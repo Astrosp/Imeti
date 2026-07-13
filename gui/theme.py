@@ -1,40 +1,30 @@
-"""
-Theme — Color palette, fonts, and styling constants for the Imate GUI.
-Provides a premium dark theme with accent colors.
-"""
-
-
-# ─── Color Palette ────────────────────────────────────────────────────
-
 class Colors:
-    """Cyberpunk dark theme color palette."""
-
     # Backgrounds
-    BG_DARK = "#09090b"         # Main background (Very dark purple/black)
-    BG_CARD = "#120f1c"         # Card / panel background
-    BG_ELEVATED = "#1a1528"     # Elevated surface (sidebar, modals)
-    BG_INPUT = "#09090b"        # Input field background
-    BG_HOVER = "#241b3d"        # Hover state
-    BG_SELECTED = "#3a2a5e"     # Selected state
+    BG_DARK = "#09090b"
+    BG_CARD = "#120f1c"
+    BG_ELEVATED = "#1a1528"
+    BG_INPUT = "#09090b"
+    BG_HOVER = "#241b3d"
+    BG_SELECTED = "#3a2a5e"
 
     # Accent colors
-    ACCENT_PRIMARY = "#00ffcc"  # Primary accent (Neon Cyan)
-    ACCENT_GREEN = "#39ff14"    # Success / safe (Neon Green)
-    ACCENT_RED = "#ff003c"      # Danger / sensitive (Neon Red/Pink)
-    ACCENT_YELLOW = "#fcee0a"   # Warning / identifying (Cyberpunk Yellow)
-    ACCENT_ORANGE = "#ff5e00"   # Alert (Neon Orange)
-    ACCENT_PURPLE = "#b026ff"   # Info / secondary (Neon Purple)
+    ACCENT_PRIMARY = "#00ffcc"
+    ACCENT_GREEN = "#39ff14"
+    ACCENT_RED = "#ff003c"
+    ACCENT_YELLOW = "#fcee0a"
+    ACCENT_ORANGE = "#ff5e00"
+    ACCENT_PURPLE = "#b026ff"
 
     # Text
-    TEXT_PRIMARY = "#e0e0ff"    # Primary text
-    TEXT_SECONDARY = "#8a8a9f"  # Secondary text
-    TEXT_MUTED = "#505066"      # Muted / disabled
-    TEXT_ON_ACCENT = "#050505"  # Text on accent backgrounds (dark for contrast on neon)
+    TEXT_PRIMARY = "#e0e0ff"
+    TEXT_SECONDARY = "#8a8a9f"
+    TEXT_MUTED = "#505066"
+    TEXT_ON_ACCENT = "#050505" 
 
     # Borders
-    BORDER = "#2a2a3f"          # Default border
-    BORDER_FOCUS = "#00ffcc"    # Focused element border
-    BORDER_SUBTLE = "#1c1c2a"   # Subtle divider
+    BORDER = "#2a2a3f"
+    BORDER_FOCUS = "#00ffcc"
+    BORDER_SUBTLE = "#1c1c2a"
 
     # Status indicators
     STATUS_SAFE = "#39ff14"
@@ -51,11 +41,8 @@ class Colors:
 
 
 class Fonts:
-    """Font configurations."""
-
-    # Using system fonts — CustomTkinter handles font rendering
-    FAMILY = "Segoe UI"         # Windows default; falls back gracefully
-    FAMILY_MONO = "Cascadia Code"  # Monospace for metadata/hashes
+    FAMILY = "Segoe UI"
+    FAMILY_MONO = "Cascadia Code"
 
     # Sizes
     SIZE_HEADER = 18
@@ -76,7 +63,6 @@ class Fonts:
 
 
 class Spacing:
-    """Consistent spacing values."""
     XS = 4
     SM = 8
     MD = 12
@@ -86,7 +72,6 @@ class Spacing:
 
 
 class Sizing:
-    """Widget sizing constants."""
     TOOLBAR_HEIGHT = 52
     BOTTOM_PANEL_HEIGHT = 220
     STATUS_BAR_HEIGHT = 30
@@ -99,6 +84,6 @@ class Sizing:
 
     # Main window
     WINDOW_WIDTH = 1360
-    WINDOW_HEIGHT = 860
+    WINDOW_HEIGHT = 900
     MIN_WIDTH = 1000
     MIN_HEIGHT = 700
