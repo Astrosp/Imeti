@@ -1,124 +1,119 @@
-# Imate — Image Privacy Tool
+<div align="center">
+  <img src="assets/icon.png" alt="Imate Logo" width="120" />
+</div>
 
-A powerful, **fully local** desktop application for image privacy protection. Remove metadata, anonymize faces, detect steganography, and more — all without sending your data to any cloud service.
+<h1 align="center">Imate</h1>
+<h3 align="center">Cyberpunk-Themed Local Image Privacy Tool</h3>
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+<div align="center">
+  
+[![Python](https://img.shields.io/badge/Python-3.10+-cyan?logo=python&style=for-the-badge)](https://python.org)
+[![License](https://img.shields.io/badge/License-MIT-magenta?style=for-the-badge)](#license)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-green?style=for-the-badge)](#installation)
+
+**Protect your identity. Scrub your footprint. Keep it local.**
+
+</div>
+
+---
+
+## ⚡ Overview
+
+**Imate** is a powerful, fully local desktop application designed for uncompromising image privacy. Encased in a beautiful custom **Cyberpunk Neon Theme**, it provides a suite of advanced forensic and redaction tools—all running entirely on your machine without sending a single byte to the cloud.
+
+Whether you're a journalist protecting sources, a security researcher analyzing suspicious files, or just someone who values privacy, Imate gives you absolute control over what your images reveal.
 
 ---
 
 ## ✨ Features
 
-### Core Privacy Tools
-| Feature | Description |
-|---------|-------------|
-| 🗑️ **Metadata Removal** | Strip ALL or selective EXIF, IPTC, XMP, GPS, ICC profiles, thumbnails |
-| 👤 **Face Anonymization** | Detect & anonymize faces with 4 methods: blur, pixelate, black bar, solid fill |
-| 📝 **Text Redaction** | Optional OCR-based detection and blurring of visible text |
-| 📂 **Batch Processing** | Process entire folders of images at once |
-| 🔄 **Format Conversion** | Convert between JPEG, PNG, WebP, TIFF, BMP |
+### 🛡️ Privacy & Redaction
+- **Smart Face Anonymization**: AI-powered face detection with 4 anonymization methods: *Gaussian Blur, Pixelate, Black Bar, and Solid Fill*.
+- **Text Redaction**: Automatically detects text regions in your image and redacts them using the EAST model.
+- **Deep Metadata Scrubbing**: Remove ALL traces or selectively strip EXIF, IPTC, XMP, GPS data, ICC profiles, and hidden thumbnails.
+- **Batch Processing**: Anonymize and clean entire folders of images instantly.
 
-### Analysis Tools
-| Feature | Description |
-|---------|-------------|
-| 🕵️ **Steganography Scanner** | Detect hidden data using LSB analysis, chi-square test, entropy analysis |
-| 💧 **Watermark Detection** | Frequency domain analysis to identify potential watermarks |
-| #️⃣ **Hash Generator** | SHA-256, SHA-1, MD5 hash generation for forensic integrity |
-| ✏️ **Custom Metadata Injection** | Inject fake EXIF data for enhanced privacy |
+### 🕵️ Forensic Analysis
+- **Steganography Scanner**: Detect hidden data payloads using LSB analysis, chi-square tests, and entropy analysis.
+- **Watermark Detection**: Frequency domain analysis to flag invisible watermarks.
+- **Cryptographic Hash Generator**: Instantly compute SHA-256, SHA-1, and MD5 hashes for file integrity verification.
+- **Metadata Injection**: Deliberately inject custom or fake EXIF data to mislead trackers.
 
-### User Experience
-- 🌙 Premium dark theme
-- 📷 Side-by-side before/after preview
-- 🔍 Color-coded metadata inspector with sensitive data highlighting
-- ⚡ Multi-threaded processing (UI stays responsive)
-- 📊 Real-time file size estimation on export
+### 🎨 Cyberpunk User Experience
+- **Neon Dark Mode**: A sleek, custom-designed Cyberpunk interface featuring deep space blacks, neon cyans, and magentas.
+- **Side-by-Side Preview**: Compare your original and processed images instantly.
+- **Hardware Accelerated**: Multi-threaded architecture keeps the UI buttery smooth even during heavy ML inference.
 
 ---
 
-## 🚀 Installation
+## 🚀 Installation & Setup
 
 ### Prerequisites
-- Python 3.10 or higher
-- pip (Python package manager)
+- **Python 3.10+** installed on your system.
 
-### Setup
+### 1. Clone & Install
 
 ```bash
-# Clone or navigate to the project directory
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/Imate.git
 cd Imate
 
-# Install dependencies
+# Install the required dependencies
 pip install -r requirements.txt
+```
 
-# Run the application
+### 2. Run Imate
+
+```bash
 python main.py
 ```
 
-### Optional: Text Redaction
-To enable the text redaction feature, install EasyOCR:
-```bash
-pip install easyocr
-```
+*Note: The first time you use Face Detection or Text Redaction, Imate will briefly connect to the internet to download the required pre-trained AI models (~100MB). They will be cached locally in the `models/` directory forever.*
 
 ---
 
-## 🎮 Usage
+## 🎮 Usage Guide
 
-1. **Open an Image**: Click "📄 Open Image" or "📁 Open Folder" for batch mode
-2. **Configure Settings**: Use the sidebar toggles to select what to process
-3. **Process**: Click "⚡ Process & Preview" to see results
-4. **Export**: Click "💾 Save Cleaned Image" to export with your preferred settings
-
-### Face Anonymization Methods
-| Method | Effect |
-|--------|--------|
-| **Gaussian Blur** | Smooth blur over the face region |
-| **Pixelate** | Mosaic/pixelation effect |
-| **Black Bar** | Black rectangle over the eye area |
-| **Solid Fill** | Elliptical solid color fill over face |
+1. **Load Media**: Drag and drop an image, click "📄 Open Image", or select "📁 Batch" to process a whole folder.
+2. **Toggle Safeguards**: Use the right sidebar to enable/disable Face Anonymization, Text Redaction, or Metadata Stripping.
+3. **Analyze**: Click the buttons in the forensic tools section to run Steganography or Watermark scans.
+4. **Execute**: Hit **"⚡ Process"** to apply your selected redactions.
+5. **Secure**: Click **"💾 Save"** to export your sanitized image safely to disk.
 
 ---
 
-## 🏗️ Project Structure
+## 🔒 100% Local Privacy Guarantee
 
-```
+Privacy isn't just a feature; it's the foundation. 
+**Imate is designed to operate entirely offline.**
+- Zero telemetry.
+- Zero analytics.
+- Zero cloud APIs.
+
+Your data never leaves your computer. Period.
+
+---
+
+## 🏗️ Architecture
+
+```text
 Imate/
-├── main.py                    # Entry point
-├── requirements.txt           # Dependencies
-├── core/                      # Processing modules
-│   ├── image_loader.py        # Image loading & validation
-│   ├── metadata.py            # EXIF read/strip/inject
-│   ├── face_detector.py       # OpenCV DNN face detection
-│   ├── face_anonymizer.py     # Face blur/pixelate/bar/fill
-│   ├── hash_generator.py      # SHA-256/MD5/SHA-1
-│   ├── steganography.py       # LSB stego scanner
-│   ├── watermark.py           # Watermark detection
-│   ├── text_redactor.py       # Text detection & redaction
-│   └── export.py              # Export engine
-├── gui/                       # GUI modules
-│   ├── app.py                 # Main application window
-│   ├── sidebar.py             # Controls panel
-│   ├── image_preview.py       # Before/after preview
-│   ├── metadata_viewer.py     # Metadata display
-│   ├── export_dialog.py       # Export settings modal
-│   └── theme.py               # Colors & fonts
-└── models/                    # Auto-downloaded ML models
-    └── (downloaded on first run)
+├── main.py                    # Application Entry Point
+├── core/                      # Engine & ML Models
+│   ├── face_anonymizer.py     # Redaction algorithms
+│   ├── text_redactor.py       # EAST text detection
+│   ├── steganography.py       # LSB forensic scanner
+│   └── export.py              # Secure file exporter
+├── gui/                       # Cyberpunk CustomTkinter UI
+│   ├── app.py                 # Main Window Layout
+│   ├── theme.py               # Cyberpunk Color Palette
+│   └── image_preview.py       # Canvas & Render Engine
+└── models/                    # Locally cached AI weights
 ```
-
----
-
-## 🔒 Privacy
-
-**Everything runs locally.** No data is ever sent to any server. The only network requests are:
-- One-time download of the face detection model (~10MB) from OpenCV's GitHub
-- One-time download of the text detection model (~100MB) if text redaction is enabled
-
-Both models are cached locally in the `models/` directory after download.
 
 ---
 
 ## 📄 License
 
-MIT License — free for personal and commercial use.
+This project is licensed under the **MIT License** — free for personal and commercial use. 
+See the `LICENSE` file for details.
