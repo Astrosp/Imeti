@@ -9,7 +9,7 @@ jobs:
     name: Build and publish to PyPI
     runs-on: ubuntu-latest
     
-    if: github.event.release.target_commitish == 'pip-packaging' || github.event.release.target_commitish == 'feature/pip-packaging'
+    if: github.event.release.target_commitish == 'pip'
     
     environment:
       name: pypi
