@@ -1,2 +1,0 @@
-[console_scripts]
-imeti = imeti.main:main
