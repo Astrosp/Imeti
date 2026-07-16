@@ -38,24 +38,26 @@ It is intended for journalists protecting sources, security researchers analyzin
 
 ## Installation & Setup
 
-### Prerequisites
-- Python 3.10+
+### The Easy Way (PyPI)
 
-### 1. Clone & Install
+You can install Imeti instantly via pip:
+```bash
+pip install imeti
+```
+Once installed, you can launch the app from anywhere in your terminal by simply typing:
+```bash
+imeti
+```
+
+### The Developer Way (From Source)
 
 ```bash
 # Clone the repository
 git clone https://github.com/Astrosp/Imeti.git
 cd Imeti
 
-# Install dependencies
-pip install -r requirements.txt
-```
-
-### 2. Run Imeti
-
-```bash
-python main.py
+# Install locally
+pip install -e .
 ```
 
 > **Note:** The first time you use Face Detection or Text Redaction, Imeti will briefly connect to the internet to download the required pre-trained AI models (~100MB). These are cached locally in the `models/` directory afterward.
