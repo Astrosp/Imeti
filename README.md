@@ -1,7 +1,3 @@
-<div align="center">
-  <img src="imeti/assets/icon.png" alt="Imeti Logo" width="120" />
-</div>
-
 <h1 align="center">Imeti</h1>
 <h3 align="center">Local Image Privacy Tool</h3>
 
