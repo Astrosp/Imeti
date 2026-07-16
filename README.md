@@ -1,4 +1,4 @@
-<h1 align="center">Imate</h1>
+<h1 align="center">Imeti</h1>
 <h3 align="center">Local Image Privacy Tool</h3>
 
 <div align="center">
@@ -14,7 +14,7 @@
 
 ## Overview
 
-**Imate** is a fully local desktop application for image privacy and forensic analysis. It provides a suite of redaction and analysis tools that run entirely on your machine, with no data sent to the cloud.
+**Imeti** is a fully local desktop application for image privacy and forensic analysis. It provides a suite of redaction and analysis tools that run entirely on your machine, with no data sent to the cloud.
 
 It is intended for journalists protecting sources, security researchers analyzing suspicious files, and anyone who wants control over what their images reveal.
 
@@ -45,20 +45,20 @@ It is intended for journalists protecting sources, security researchers analyzin
 
 ```bash
 # Clone the repository
-git clone https://github.com/Astrosp/Imate.git
-cd Imate
+git clone https://github.com/Astrosp/Imeti.git
+cd Imeti
 
 # Install dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Run Imate
+### 2. Run Imeti
 
 ```bash
 python main.py
 ```
 
-> **Note:** The first time you use Face Detection or Text Redaction, Imate will briefly connect to the internet to download the required pre-trained AI models (~100MB). These are cached locally in the `models/` directory afterward.
+> **Note:** The first time you use Face Detection or Text Redaction, Imeti will briefly connect to the internet to download the required pre-trained AI models (~100MB). These are cached locally in the `models/` directory afterward.
 
 ---
 
@@ -74,7 +74,7 @@ python main.py
 
 ## Privacy Guarantee
 
-Imate is designed to operate entirely offline:
+Imeti is designed to operate entirely offline:
 - No telemetry
 - No analytics
 - No cloud APIs

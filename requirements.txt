@@ -1,4 +1,4 @@
-# Imate — Image Privacy Tool
+# Imeti — Image Privacy Tool
 # Core dependencies
 
 customtkinter>=5.2.0

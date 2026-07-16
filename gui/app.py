@@ -31,7 +31,7 @@ class ImateApp(ctk.CTk):
         super().__init__()
 
     
-        self.title("Imate — Image Privacy Tool")
+        self.title("Imeti — Image Privacy Tool")
         self.geometry(f"{Sizing.WINDOW_WIDTH}x{Sizing.WINDOW_HEIGHT}")
         self.minsize(Sizing.MIN_WIDTH, Sizing.MIN_HEIGHT)
         self.configure(fg_color=Colors.BG_DARK)

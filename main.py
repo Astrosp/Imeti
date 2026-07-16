@@ -9,7 +9,7 @@ if project_root not in sys.path:
 def main():
     from gui.app import ImateApp
 
-    print("Imate — Image Privacy Tool")
+    print("Imeti — Image Privacy Tool")
     print("Starting application...")
 
     app = ImateApp()

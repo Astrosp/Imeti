@@ -211,9 +211,6 @@ class FaceDetector:
     ) -> List[FaceRegion]:
         h, w = image.shape[:2]
 
-        # Preserve aspect ratio to prevent faces from squishing into ovals.
-        # Scale up the resolution slightly (max 800px) so small faces in group
-        # photos remain large enough for the AI to recognize with high confidence.
         target_max = 800
         scale = target_max / max(h, w)
         

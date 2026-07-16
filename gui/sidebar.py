@@ -60,7 +60,7 @@ class Sidebar(ctk.CTkFrame):
 
         ctk.CTkLabel(
             header,
-            text="Imate",
+            text="Imeti",
             font=("Segoe UI", 21, "bold"),
             text_color=Colors.ACCENT_PRIMARY,
         ).pack(anchor="w")
