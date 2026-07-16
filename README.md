@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="imate/assets/icon.png" alt="Imate Logo" width="120" />
+</div>
+
 <h1 align="center">Imate</h1>
 <h3 align="center">Local Image Privacy Tool</h3>
 
