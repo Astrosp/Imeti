@@ -1,8 +1,8 @@
 import customtkinter as ctk
 from typing import Optional
 
-from imate.gui.theme import Colors, Fonts, Spacing, Sizing
-from imate.core.metadata import ImageMetadata, SENSITIVE_TAGS, CATEGORY_GPS
+from imeti.gui.theme import Colors, Fonts, Spacing, Sizing
+from imeti.core.metadata import ImageMetadata, SENSITIVE_TAGS, CATEGORY_GPS
 
 
 class MetadataViewer(ctk.CTkFrame):

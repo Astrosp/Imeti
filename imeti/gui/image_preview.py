@@ -4,8 +4,8 @@ import customtkinter as ctk
 from PIL import Image
 from typing import Optional, List
 
-from imate.gui.theme import Colors, Fonts, Spacing, Sizing
-from imate.core.face_detector import FaceRegion
+from imeti.gui.theme import Colors, Fonts, Spacing, Sizing
+from imeti.core.face_detector import FaceRegion
 
 
 class ImagePreview(ctk.CTkFrame):

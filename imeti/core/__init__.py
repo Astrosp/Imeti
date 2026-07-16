@@ -1,4 +1,4 @@
-# Imate Core — Image processing modules
+# Imeti Core — Image processing modules
 """
 Core modules for image metadata manipulation, face detection,
 steganography analysis, and privacy-focused image processing.

@@ -1,8 +1,8 @@
 import customtkinter as ctk
 from typing import Callable, Optional
 
-from imate.gui.theme import Colors, Fonts, Spacing, Sizing
-from imate.core.face_anonymizer import AnonymizeMethod
+from imeti.gui.theme import Colors, Fonts, Spacing, Sizing
+from imeti.core.face_anonymizer import AnonymizeMethod
 
 
 class BottomPanel(ctk.CTkFrame):
@@ -299,7 +299,7 @@ class BottomPanel(ctk.CTkFrame):
 
     def display_metadata(self, metadata):
         """Display parsed metadata in the Metadata tab."""
-        from imate.core.metadata import SENSITIVE_TAGS
+        from imeti.core.metadata import SENSITIVE_TAGS
 
         for widget in self._meta_scroll.winfo_children():
             widget.destroy()

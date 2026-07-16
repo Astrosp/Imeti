@@ -2,7 +2,7 @@ import os
 from typing import Optional, Tuple, Dict
 from PIL import Image
 
-from imate.core.image_loader import SUPPORTED_FORMATS
+from imeti.core.image_loader import SUPPORTED_FORMATS
 
 
 EXPORT_FORMATS = {

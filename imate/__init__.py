@@ -1,1 +1,0 @@
-# Imate Application Package

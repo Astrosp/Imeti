@@ -1,8 +1,8 @@
 import customtkinter as ctk
 from typing import Callable, Optional
 
-from imate.gui.theme import Colors, Fonts, Spacing, Sizing
-from imate.core.face_anonymizer import AnonymizeMethod
+from imeti.gui.theme import Colors, Fonts, Spacing, Sizing
+from imeti.core.face_anonymizer import AnonymizeMethod
 
 
 class Sidebar(ctk.CTkFrame):
@@ -60,7 +60,7 @@ class Sidebar(ctk.CTkFrame):
 
         ctk.CTkLabel(
             header,
-            text="Imate",
+            text="Imeti",
             font=("Segoe UI", 21, "bold"),
             text_color=Colors.ACCENT_PRIMARY,
         ).pack(anchor="w")

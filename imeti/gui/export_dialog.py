@@ -3,8 +3,8 @@ import customtkinter as ctk
 from typing import Optional, Callable
 from PIL import Image
 
-from imate.gui.theme import Colors, Fonts, Spacing, Sizing
-from imate.core.export import ExportEngine, EXPORT_FORMATS, FORMAT_EXTENSIONS
+from imeti.gui.theme import Colors, Fonts, Spacing, Sizing
+from imeti.core.export import ExportEngine, EXPORT_FORMATS, FORMAT_EXTENSIONS
 
 
 class ExportDialog(ctk.CTkToplevel):
@@ -205,7 +205,7 @@ class ExportDialog(ctk.CTkToplevel):
 
             if fmt is None:
                 ext = os.path.splitext(self._original_path)[1].lower()
-                from imate.core.image_loader import SUPPORTED_FORMATS
+                from imeti.core.image_loader import SUPPORTED_FORMATS
                 fmt = SUPPORTED_FORMATS.get(ext, 'JPEG')
 
             estimated_size = ExportEngine.estimate_size(

@@ -7,21 +7,21 @@ from tkinter import filedialog, messagebox
 from PIL import Image
 from typing import Optional, List
 
-from imate.gui.theme import Colors, Fonts, Spacing, Sizing
-from imate.gui.toolbar import Toolbar
-from imate.gui.image_preview import ImagePreview
-from imate.gui.bottom_panel import BottomPanel
-from imate.gui.export_dialog import ExportDialog
+from imeti.gui.theme import Colors, Fonts, Spacing, Sizing
+from imeti.gui.toolbar import Toolbar
+from imeti.gui.image_preview import ImagePreview
+from imeti.gui.bottom_panel import BottomPanel
+from imeti.gui.export_dialog import ExportDialog
 
-from imate.core.image_loader import ImageLoader, FILE_DIALOG_TYPES, ImageInfo
-from imate.core.metadata import MetadataReader, MetadataStripper, ImageMetadata
-from imate.core.face_detector import FaceRegion, get_face_detector
-from imate.core.face_anonymizer import FaceAnonymizer, AnonymizeMethod
-from imate.core.hash_generator import HashGenerator
-from imate.core.steganography import SteganographyScanner
-from imate.core.watermark import WatermarkDetector
-from imate.core.text_redactor import get_text_redactor
-from imate.core.export import ExportEngine, EXPORT_FORMATS, FORMAT_EXTENSIONS
+from imeti.core.image_loader import ImageLoader, FILE_DIALOG_TYPES, ImageInfo
+from imeti.core.metadata import MetadataReader, MetadataStripper, ImageMetadata
+from imeti.core.face_detector import FaceRegion, get_face_detector
+from imeti.core.face_anonymizer import FaceAnonymizer, AnonymizeMethod
+from imeti.core.hash_generator import HashGenerator
+from imeti.core.steganography import SteganographyScanner
+from imeti.core.watermark import WatermarkDetector
+from imeti.core.text_redactor import get_text_redactor
+from imeti.core.export import ExportEngine, EXPORT_FORMATS, FORMAT_EXTENSIONS
 
 
 class ImateApp(ctk.CTk):
@@ -31,7 +31,7 @@ class ImateApp(ctk.CTk):
         super().__init__()
 
     
-        self.title("Imate — Image Privacy Tool")
+        self.title("Imeti — Image Privacy Tool")
         self.geometry(f"{Sizing.WINDOW_WIDTH}x{Sizing.WINDOW_HEIGHT}")
         self.minsize(Sizing.MIN_WIDTH, Sizing.MIN_HEIGHT)
         self.configure(fg_color=Colors.BG_DARK)

@@ -7,10 +7,10 @@ with open("requirements.txt", "r", encoding="utf-8") as f:
     requirements = f.read().splitlines()
 
 setup(
-    name="imate",
-    version="1.0.0",
-    author="Your Name",
-    description="Cyberpunk-Themed Local Image Privacy Tool",
+    name="Imeti",
+    version="1.0.2",
+    author="Astrosp",
+    description="Imeti - Local Image Privacy Tool",
     long_description=long_description,
     long_description_content_type="text/markdown",
     packages=find_packages(),
@@ -18,7 +18,7 @@ setup(
     install_requires=requirements,
     entry_points={
         "console_scripts": [
-            "imate=imate.main:main",
+            "imeti=imeti.main:main",
         ],
     },
     classifiers=[
