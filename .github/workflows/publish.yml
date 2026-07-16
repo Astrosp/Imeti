@@ -9,7 +9,6 @@ jobs:
     name: Build and publish to PyPI
     runs-on: ubuntu-latest
     
-    # Only run this job if the release is targeting the pip-packaging branch
     if: github.event.release.target_commitish == 'pip-packaging' || github.event.release.target_commitish == 'feature/pip-packaging'
     
     environment:
@@ -17,7 +16,7 @@ jobs:
       url: https://pypi.org/p/Imeti
       
     permissions:
-      id-token: write  # IMPORTANT: mandatory for Trusted Publishing
+      id-token: write
       contents: read
     
     steps:
