@@ -50,20 +50,7 @@ class ImageLoader:
 
     @staticmethod
     def load(file_path: str) -> Image.Image:
-        """
-        Load an image from disk.
-
-        Args:
-            file_path: Absolute path to the image file.
-
-        Returns:
-            PIL.Image.Image object.
-
-        Raises:
-            FileNotFoundError: If the file doesn't exist.
-            ValueError: If the format is not supported.
-            PIL.UnidentifiedImageError: If the file is corrupted.
-        """
+    
         if not os.path.exists(file_path):
             raise FileNotFoundError(f"Image file not found: {file_path}")
 
@@ -81,15 +68,7 @@ class ImageLoader:
 
     @staticmethod
     def get_info(file_path: str) -> ImageInfo:
-        """
-        Get detailed information about an image file.
-
-        Args:
-            file_path: Absolute path to the image file.
-
-        Returns:
-            ImageInfo dataclass with all file details.
-        """
+    
         img = ImageLoader.load(file_path)
         file_size = os.path.getsize(file_path)
 
@@ -107,32 +86,14 @@ class ImageLoader:
 
     @staticmethod
     def load_for_preview(file_path: str, max_size: Tuple[int, int] = (800, 600)) -> Image.Image:
-        """
-        Load an image resized for GUI preview (maintains aspect ratio).
-
-        Args:
-            file_path: Path to the image.
-            max_size: Maximum (width, height) for the preview.
-
-        Returns:
-            Resized PIL.Image.Image.
-        """
+    
         img = ImageLoader.load(file_path)
         img.thumbnail(max_size, Image.Resampling.LANCZOS)
         return img
 
     @staticmethod
     def scan_directory(directory_path: str) -> List[str]:
-        """
-        Scan a directory for all supported image files.
-        Used for batch processing.
-
-        Args:
-            directory_path: Path to the directory to scan.
-
-        Returns:
-            List of absolute paths to supported image files.
-        """
+    
         if not os.path.isdir(directory_path):
             raise NotADirectoryError(f"Not a directory: {directory_path}")
 

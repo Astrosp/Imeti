@@ -18,14 +18,7 @@ class StegAnalysisResult:
 
 
 class SteganographyScanner:
-    """
-    Analyze images for potential steganographic content.
-    
-    Implements multiple detection methods:
-    1. LSB Ratio Analysis — checks distribution of least significant bits
-    2. Chi-Square Test — statistical test for non-random LSB patterns
-    3. Entropy Analysis — measures randomness of LSB plane
-    """
+
 
     # Thresholds for detection
     LSB_RATIO_THRESHOLD = 0.03       # Deviation from 0.5
@@ -35,15 +28,7 @@ class SteganographyScanner:
 
     @staticmethod
     def analyze(image_path: str) -> StegAnalysisResult:
-        """
-        Perform comprehensive steganography analysis on an image.
-
-        Args:
-            image_path: Path to the image file.
-
-        Returns:
-            StegAnalysisResult with detection details.
-        """
+    
         img = Image.open(image_path).convert('RGB')
         pixels = np.array(img)
 
@@ -87,10 +72,7 @@ class SteganographyScanner:
 
     @staticmethod
     def _lsb_ratio_analysis(lsb_plane: np.ndarray) -> float:
-        """
-        Returns:
-            Ratio of 1-bits (0.0 to 1.0). ~0.5 is normal.
-        """
+    
         return float(np.mean(lsb_plane))
 
     @staticmethod
@@ -141,10 +123,7 @@ class SteganographyScanner:
 
     @staticmethod
     def _calculate_confidence(lsb_ratio: float, chi_p_value: float, entropy: float) -> float:
-        """
-        Returns:
-            Confidence score (0.0 to 1.0).
-        """
+    
         scores = []
 
         ratio_deviation = abs(lsb_ratio - 0.5)
@@ -200,14 +179,29 @@ class SteganographyScanner:
 
     @staticmethod
     def get_lsb_image(image_path: str) -> Image.Image:
-        """
-        Args:
-            image_path: Path to the image.
-            
-        Returns:
-            PIL Image of the LSB visualization.
-        """
+    
         result = SteganographyScanner.analyze(image_path)
         if result.lsb_visual is not None:
             return Image.fromarray(result.lsb_visual)
         return Image.new('RGB', (100, 100), (0, 0, 0))
+
+    @staticmethod
+    def sanitize(image: Image.Image, bits: int = 2) -> Image.Image:
+    
+        bits = max(1, min(bits, 4))
+
+        pixels = np.array(image, dtype=np.uint8)
+
+        # Create a bitmask that zeros out the bottom N bits
+        # e.g. bits=2  →  (0xFF << 2) & 0xFF = 0xFC = 0b11111100
+        mask = np.uint8((0xFF << bits) & 0xFF)
+
+        # Generate random noise for just the bottom N bits
+        noise = np.random.randint(
+            0, (1 << bits), size=pixels.shape, dtype=np.uint8
+        )
+
+        # Clear the bottom bits, then inject random noise
+        sanitized = (pixels & mask) | noise
+
+        return Image.fromarray(sanitized, mode=image.mode)

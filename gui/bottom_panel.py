@@ -52,6 +52,7 @@ class BottomPanel(ctk.CTkFrame):
         cards_frame.columnconfigure(0, weight=1)
         cards_frame.columnconfigure(1, weight=1)
         cards_frame.columnconfigure(2, weight=1)
+        cards_frame.columnconfigure(3, weight=1)
         cards_frame.rowconfigure(0, weight=1)
 
         meta_card = self._make_card(cards_frame, "🗑️ Metadata Removal")
@@ -160,6 +161,21 @@ class BottomPanel(ctk.CTkFrame):
             command=lambda: self._invoke('detect_text'),
         ).pack(fill="x", padx=Spacing.SM, pady=Spacing.XS)
 
+        # Stego sanitize card
+        stego_card = self._make_card(cards_frame, "🧹 Stego Sanitize")
+        stego_card.grid(row=0, column=3, sticky="nsew", padx=(Spacing.XS, 0))
+
+        self.var_stego_sanitize = ctk.BooleanVar(value=False)
+        self._add_toggle(stego_card, "Scrub LSB Data", self.var_stego_sanitize)
+
+        ctk.CTkLabel(
+            stego_card,
+            text="Overwrites hidden pixel data\nwith random noise, destroying\nsteganographic payloads.",
+            font=Fonts.TINY,
+            text_color=Colors.TEXT_MUTED,
+            justify="left",
+        ).pack(padx=Spacing.SM, anchor="w", pady=Spacing.XS)
+
 
     def _build_metadata_tab(self):
         """Build the metadata inspector tab (embedded MetadataViewer)."""
@@ -195,7 +211,6 @@ class BottomPanel(ctk.CTkFrame):
 
 
     def _build_analysis_tab(self):
-        """Build the analysis tools tab."""
         tab = self._tabview.tab("🔬 Analysis")
 
         container = ctk.CTkScrollableFrame(tab, fg_color="transparent")

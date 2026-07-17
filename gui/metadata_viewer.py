@@ -19,7 +19,6 @@ class MetadataViewer(ctk.CTkFrame):
         self._current_metadata: Optional[ImageMetadata] = None
 
     def _build_ui(self):
-        # Header
         header_frame = ctk.CTkFrame(self, fg_color=Colors.BG_ELEVATED, corner_radius=0, height=48)
         header_frame.pack(fill="x")
         header_frame.pack_propagate(False)
@@ -59,11 +58,9 @@ class MetadataViewer(ctk.CTkFrame):
     def display_metadata(self, metadata: ImageMetadata):
         self._current_metadata = metadata
 
-        # Clear existing content
         for widget in self._scroll_frame.winfo_children():
             widget.destroy()
 
-        # Update tag count
         total = metadata.total_tags
         sensitive = len(metadata.sensitive_tags_found)
         count_text = f"{total} tags"

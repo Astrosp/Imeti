@@ -48,6 +48,9 @@ class Sidebar(ctk.CTkFrame):
         self._add_analysis_section()
         self._add_divider()
 
+        self._add_stego_sanitize_section()
+        self._add_divider()
+
         self._add_injection_section()
         self._add_divider()
 
@@ -323,6 +326,21 @@ class Sidebar(ctk.CTkFrame):
         self._btn_hash.pack(fill="x")
 
 
+    def _add_stego_sanitize_section(self):
+        self._add_section_header("🧹 STEGANOGRAPHY SANITIZE")
+
+        self.var_stego_sanitize = ctk.BooleanVar(value=False)
+        self._add_toggle("Scrub LSB Data (Noise)", self.var_stego_sanitize)
+
+        ctk.CTkLabel(
+            self._scroll,
+            text="Overwrites hidden pixel data with\nrandom noise, destroying any\nsteganographic payloads.",
+            font=Fonts.TINY,
+            text_color=Colors.TEXT_MUTED,
+            justify="left",
+        ).pack(padx=Spacing.LG, anchor="w")
+
+
     def _add_injection_section(self):
         self._add_section_header("✏️ INJECT CUSTOM METADATA")
 
@@ -396,7 +414,6 @@ class Sidebar(ctk.CTkFrame):
 
 
     def _add_section_header(self, text: str):
-        """Add a section header label."""
         ctk.CTkLabel(
             self._scroll,
             text=text,

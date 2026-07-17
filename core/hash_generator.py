@@ -40,15 +40,7 @@ class HashGenerator:
 
     @staticmethod
     def compute_all(file_path: str) -> HashResult:
-        """
-        Compute all supported hashes for a file in a single pass.
-
-        Args:
-            file_path: Path to the file.
-
-        Returns:
-            HashResult with SHA-256, SHA-1, and MD5 hashes.
-        """
+    
         hashers = {
             'sha256': hashlib.sha256(),
             'sha1': hashlib.sha1(),
@@ -72,16 +64,7 @@ class HashGenerator:
 
     @staticmethod
     def compute_from_bytes(data: bytes, algorithm: str = 'sha256') -> str:
-        """
-        Compute hash from raw bytes (e.g., for in-memory image data).
-
-        Args:
-            data: Raw bytes to hash.
-            algorithm: Hash algorithm.
-
-        Returns:
-            Hex digest string.
-        """
+    
         if algorithm not in HashGenerator.ALGORITHMS:
             raise ValueError(f"Unsupported algorithm: '{algorithm}'")
 
@@ -91,31 +74,13 @@ class HashGenerator:
 
     @staticmethod
     def verify(file_path: str, expected_hash: str, algorithm: str = 'sha256') -> bool:
-        """
-        Verify a file's hash against an expected value.
-
-        Args:
-            file_path: Path to the file.
-            expected_hash: Expected hex digest.
-            algorithm: Hash algorithm used.
-
-        Returns:
-            True if the hash matches.
-        """
+    
         actual = HashGenerator.compute(file_path, algorithm)
         return actual.lower() == expected_hash.lower()
 
     @staticmethod
     def format_report(result: HashResult) -> str:
-        """
-        Format a hash result as a human-readable report.
-
-        Args:
-            result: HashResult to format.
-
-        Returns:
-            Formatted string report.
-        """
+    
         return (
             f"File: {result.file_path}\n"
             f"Size: {result.file_size:,} bytes\n"

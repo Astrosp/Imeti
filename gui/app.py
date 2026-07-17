@@ -237,6 +237,13 @@ class ImateApp(ctk.CTk):
                         cv_img = redactor.redact_text(cv_img, regions)
                         processed = Image.fromarray(cv2.cvtColor(cv_img, cv2.COLOR_BGR2RGB))
 
+            # Steganography sanitizer — scramble LSB data
+            if self.panel.var_stego_sanitize.get():
+                self.after(0, lambda: self._set_status(
+                    "🧹 Scrubbing steganographic data...", Colors.ACCENT_YELLOW
+                ))
+                processed = SteganographyScanner.sanitize(processed)
+
             self._processed_image = processed
 
             face_count = len(self._detected_faces)
@@ -308,6 +315,10 @@ class ImateApp(ctk.CTk):
                         if intensity % 2 == 0:
                             intensity += 1
                         img = FaceAnonymizer.anonymize_pil(img, faces, method, intensity)
+
+                # Steganography sanitizer — scramble LSB data
+                if self.panel.var_stego_sanitize.get():
+                    img = SteganographyScanner.sanitize(img)
 
                 filename = os.path.basename(path)
                 base, ext = os.path.splitext(filename)

@@ -91,15 +91,7 @@ class MetadataReader:
 
     @staticmethod
     def read_all(image_path: str) -> ImageMetadata:
-        """
-        Read all metadata from an image file, organized by category.
-
-        Args:
-            image_path: Path to the image file.
-
-        Returns:
-            ImageMetadata with all parsed tags.
-        """
+    
         img = Image.open(image_path)
         metadata = ImageMetadata(file_path=image_path)
 
@@ -271,16 +263,7 @@ class MetadataStripper:
 
     @staticmethod
     def strip_all(image_path: str, output_path: str) -> str:
-        """
-        Remove ALL metadata from an image.
-
-        Args:
-            image_path: Input image path.
-            output_path: Output image path.
-
-        Returns:
-            Path to the cleaned image.
-        """
+    
         img = Image.open(image_path)
 
         clean = Image.new(img.mode, img.size)
@@ -303,20 +286,7 @@ class MetadataStripper:
         remove_icc_profile: bool = False,
         remove_software: bool = False,
     ) -> str:
-        """
-        Args:
-            image_path: Input image path.
-            output_path: Output path.
-            remove_gps: Remove GPS/location data.
-            remove_camera: Remove camera make/model/serial.
-            remove_datetime: Remove date/time stamps.
-            remove_thumbnail: Remove embedded thumbnail.
-            remove_icc_profile: Remove ICC color profile.
-            remove_software: Remove software tags.
-
-        Returns:
-            Path to the cleaned image.
-        """
+    
         if not HAS_PIEXIF:
             return MetadataStripper.strip_all(image_path, output_path)
 
