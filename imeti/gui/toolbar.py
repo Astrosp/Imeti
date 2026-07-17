@@ -1,7 +1,7 @@
 import customtkinter as ctk
 from typing import Callable, Optional
 
-from gui.theme import Colors, Fonts, Spacing, Sizing
+from imeti.gui.theme import Colors, Fonts, Spacing, Sizing
 
 
 class Toolbar(ctk.CTkFrame):

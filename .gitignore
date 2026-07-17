@@ -1,4 +1,13 @@
-*.xml
+__pycache__/
+dist/
+models/
+imeti/models/
+.venv/
+.vscode/
+.idea/
+*.egg-info
 *.pb
-*.caffemodel
+*.xml
 *.prototxt
+*.caffemodel
+build/

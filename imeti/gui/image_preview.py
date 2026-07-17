@@ -5,8 +5,8 @@ from PIL import Image, ImageTk
 from typing import Optional, List
 from tkinter import Canvas
 
-from gui.theme import Colors, Fonts, Spacing, Sizing
-from core.face_detector import FaceRegion
+from imeti.gui.theme import Colors, Fonts, Spacing, Sizing
+from imeti.core.face_detector import FaceRegion
 
 
 class ImagePreview(ctk.CTkFrame):
@@ -44,6 +44,10 @@ class ImagePreview(ctk.CTkFrame):
     def _build_ui(self):
         self._canvas_frame = ctk.CTkFrame(self, fg_color=Colors.BG_DARK)
         self._canvas_frame.pack(fill="both", expand=True, padx=Spacing.XS, pady=Spacing.XS)
+
+        zoom_bar = ctk.CTkFrame(self._canvas_frame, fg_color=Colors.BG_ELEVATED, height=28)
+        zoom_bar.pack(fill="x", side="bottom")
+        zoom_bar.pack_propagate(False)
 
         self._tabview = ctk.CTkTabview(
             self._canvas_frame,
@@ -88,9 +92,7 @@ class ImagePreview(ctk.CTkFrame):
             canvas.bind("<ButtonPress-1>", self._on_drag_start)
             canvas.bind("<B1-Motion>", self._on_drag_move)
 
-        zoom_bar = ctk.CTkFrame(self._canvas_frame, fg_color=Colors.BG_ELEVATED, height=28)
-        zoom_bar.pack(fill="x", side="bottom")
-        zoom_bar.pack_propagate(False)
+
 
         ctk.CTkButton(
             zoom_bar, text="Fit", font=Fonts.TINY, width=40, height=22,

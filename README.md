@@ -18,6 +18,11 @@
 
 It is intended for journalists protecting sources, security researchers analyzing suspicious files, and anyone who wants control over what their images reveal.
 
+### Screenshots
+![Main Interface](imeti/assets/screens/image_pre.png)
+![Metadata Viewer](imeti/assets/screens/metadata.png)
+![Settings Panel](imeti/assets/screens/settings.png)
+
 ---
 
 ## Features

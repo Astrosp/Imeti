@@ -1,8 +1,8 @@
 import customtkinter as ctk
 from typing import Callable, Optional
 
-from gui.theme import Colors, Fonts, Spacing, Sizing
-from core.face_anonymizer import AnonymizeMethod
+from imeti.gui.theme import Colors, Fonts, Spacing, Sizing
+from imeti.core.face_anonymizer import AnonymizeMethod
 
 
 class Sidebar(ctk.CTkFrame):

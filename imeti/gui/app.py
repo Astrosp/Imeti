@@ -7,21 +7,21 @@ from tkinter import filedialog, messagebox
 from PIL import Image
 from typing import Optional, List
 
-from gui.theme import Colors, Fonts, Spacing, Sizing
-from gui.toolbar import Toolbar
-from gui.image_preview import ImagePreview
-from gui.bottom_panel import BottomPanel
-from gui.export_dialog import ExportDialog
+from imeti.gui.theme import Colors, Fonts, Spacing, Sizing
+from imeti.gui.toolbar import Toolbar
+from imeti.gui.image_preview import ImagePreview
+from imeti.gui.bottom_panel import BottomPanel
+from imeti.gui.export_dialog import ExportDialog
 
-from core.image_loader import ImageLoader, FILE_DIALOG_TYPES, ImageInfo
-from core.metadata import MetadataReader, MetadataStripper, ImageMetadata
-from core.face_detector import FaceRegion, get_face_detector
-from core.face_anonymizer import FaceAnonymizer, AnonymizeMethod
-from core.hash_generator import HashGenerator
-from core.steganography import SteganographyScanner
-from core.watermark import WatermarkDetector
-from core.text_redactor import get_text_redactor
-from core.export import ExportEngine, EXPORT_FORMATS, FORMAT_EXTENSIONS
+from imeti.core.image_loader import ImageLoader, FILE_DIALOG_TYPES, ImageInfo
+from imeti.core.metadata import MetadataReader, MetadataStripper, ImageMetadata
+from imeti.core.face_detector import FaceRegion, get_face_detector
+from imeti.core.face_anonymizer import FaceAnonymizer, AnonymizeMethod
+from imeti.core.hash_generator import HashGenerator
+from imeti.core.steganography import SteganographyScanner
+from imeti.core.watermark import WatermarkDetector
+from imeti.core.text_redactor import get_text_redactor
+from imeti.core.export import ExportEngine, EXPORT_FORMATS, FORMAT_EXTENSIONS
 
 
 class ImateApp(ctk.CTk):

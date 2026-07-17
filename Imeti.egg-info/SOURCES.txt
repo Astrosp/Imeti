@@ -11,6 +11,9 @@ Imeti.egg-info/requires.txt
 Imeti.egg-info/top_level.txt
 imeti/__init__.py
 imeti/main.py
+imeti/assets/screens/image_pre.png
+imeti/assets/screens/metadata.png
+imeti/assets/screens/settings.png
 imeti/core/__init__.py
 imeti/core/export.py
 imeti/core/face_anonymizer.py
@@ -30,3 +33,7 @@ imeti/gui/metadata_viewer.py
 imeti/gui/sidebar.py
 imeti/gui/theme.py
 imeti/gui/toolbar.py
+imeti/models/deploy.prototxt
+imeti/models/frozen_east_text_detection.pb
+imeti/models/haarcascade_frontalface_default.xml
+imeti/models/res10_300x300_ssd_iter_140000.caffemodel

@@ -6,7 +6,6 @@ from typing import Optional, List, Tuple
 
 @dataclass
 class StegAnalysisResult:
-    """Results from steganography analysis."""
     file_path: str
     is_suspicious: bool
     confidence: float  # 0.0 to 1.0
@@ -20,7 +19,6 @@ class StegAnalysisResult:
 class SteganographyScanner:
 
 
-    # Thresholds for detection
     LSB_RATIO_THRESHOLD = 0.03       # Deviation from 0.5
     CHI_SQUARE_THRESHOLD = 0.05      # p-value threshold
     ENTROPY_THRESHOLD = 0.95         # Normalized entropy (high = suspicious)
@@ -32,29 +30,22 @@ class SteganographyScanner:
         img = Image.open(image_path).convert('RGB')
         pixels = np.array(img)
 
-        # Extract LSB plane from all channels
         lsb_plane = pixels & 1  # Get least significant bit
 
-        # 1. LSB Ratio Analysis
         lsb_ratio = SteganographyScanner._lsb_ratio_analysis(lsb_plane)
 
-        # 2. Chi-Square Test
         chi_p_value = SteganographyScanner._chi_square_test(pixels)
 
-        # 3. Entropy Analysis
         entropy = SteganographyScanner._entropy_analysis(lsb_plane)
 
-        # 4. Generate visual LSB plane for display
         lsb_visual = SteganographyScanner._generate_lsb_visual(lsb_plane)
 
-        # Calculate overall confidence
         confidence = SteganographyScanner._calculate_confidence(
             lsb_ratio, chi_p_value, entropy
         )
 
         is_suspicious = confidence >= SteganographyScanner.CONFIDENCE_THRESHOLD
 
-        # Generate human-readable details
         details = SteganographyScanner._generate_report(
             lsb_ratio, chi_p_value, entropy, confidence, is_suspicious
         )
@@ -192,11 +183,8 @@ class SteganographyScanner:
 
         pixels = np.array(image, dtype=np.uint8)
 
-        # Create a bitmask that zeros out the bottom N bits
-        # e.g. bits=2  →  (0xFF << 2) & 0xFF = 0xFC = 0b11111100
         mask = np.uint8((0xFF << bits) & 0xFF)
 
-        # Generate random noise for just the bottom N bits
         noise = np.random.randint(
             0, (1 << bits), size=pixels.shape, dtype=np.uint8
         )

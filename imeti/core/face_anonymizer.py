@@ -3,7 +3,7 @@ import numpy as np
 from typing import List, Tuple, Optional
 from enum import Enum
 
-from core.face_detector import FaceRegion
+from imeti.core.face_detector import FaceRegion
 
 
 class AnonymizeMethod(Enum):

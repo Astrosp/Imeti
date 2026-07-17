@@ -1,0 +1,5 @@
+recursive-include imeti/models *
+recursive-include imeti/assets *
+include README.md
+include requirements.txt
+include LICENSE

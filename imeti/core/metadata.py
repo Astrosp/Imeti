@@ -430,7 +430,7 @@ class MetadataStripper:
 
     @staticmethod
     def _get_format(output_path: str, fallback: Optional[str] = None) -> str:
-        from core.image_loader import SUPPORTED_FORMATS
+        from imeti.core.image_loader import SUPPORTED_FORMATS
         ext = os.path.splitext(output_path)[1].lower()
         return SUPPORTED_FORMATS.get(ext, fallback or 'JPEG')
 
