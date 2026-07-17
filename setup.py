@@ -6,9 +6,18 @@ with open("README.md", "r", encoding="utf-8") as fh:
 with open("requirements.txt", "r", encoding="utf-8") as fh:
     requirements = [line.strip() for line in fh if line.strip() and not line.startswith("#")]
 
+import re
+
+with open("imeti/__init__.py", "r", encoding="utf-8") as f:
+    version_match = re.search(r"^__version__ = ['\"]([^'\"]*)['\"]", f.read(), re.M)
+    if version_match:
+        version_string = version_match.group(1)
+    else:
+        raise RuntimeError("Unable to find version string.")
+
 setuptools.setup(
     name="Imeti",
-    version="1.0.2",
+    version=version_string,
     author="Astrosp",
     description="Imeti - Local Image Privacy Tool",
     long_description=long_description,
