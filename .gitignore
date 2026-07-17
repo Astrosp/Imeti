@@ -2,6 +2,7 @@ __pycache__/
 dist/
 models/
 imeti/models/
+Imeti.egg-info/
 .venv/
 .vscode/
 .idea/
